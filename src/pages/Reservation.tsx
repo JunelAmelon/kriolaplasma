@@ -1,19 +1,21 @@
-import { useState } from 'react';
-// import { InlineWidget } from 'react-calendly'; // Pas besoin de Calendly car nous utilisons notre propre interface
-import { Calendar, Clock, Star, Shield, Award, Phone, ChevronRight, Check, ShoppingBag } from 'lucide-react';
-import { Link, useNavigate } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import { useCartStore } from '../store/cartStore';
+import { useState,FC, SVGProps} from 'react';
+import { Calendar, Clock, Star, Shield, Award, Phone, ChevronRight, Check, ShoppingBag, Zap, Sun, Brain, Scissors, X } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { motion, AnimatePresence } from 'framer-motion';
 
 // Interface pour le type Service
 interface Service {
   id: number;
   title: string;
   description: string;
-  price: number;
-  priceString: string;
+  results?: string;
+  price: string;
   duration: string;
+  benefits?: string[];
   image: string;
+  rating?: number;
+  icon?: FC<SVGProps<SVGSVGElement>>;
+  category?: string;
 }
 
 // Interface pour les réservations
@@ -23,8 +25,7 @@ interface ReservationItemData {
   date: string;
   time: string;
   duration: string;
-  price: number;
-  priceString: string;
+  price: string;
   image: string;
 }
 
@@ -32,57 +33,309 @@ interface ReservationItemData {
 const services: Service[] = [
   {
     id: 1,
-    title: "Repousse Capillaire Intense",
-    description: "Redonnez vie à vos cheveux avec notre traitement exclusif qui stimule la repousse et fortifie le cuir chevelu.",
-    price: 210,
-    priceString: "210€",
-    duration: "55 min",
-    image: "https://img.freepik.com/free-photo/portrait-young-beautiful-woman-with-moisturizing-cream_23-2150331756.jpg?t=st=1744189377~exp=1744192977~hmac=c796dd7546bd033bf4d9158f581966e65ee558e205a98e1d0dd4130c4e44b587&w=996"
+    title: "Plasma Combo",
+    description: "Traitement premium combinant plusieurs techniques de plasma froid pour un résultat optimal sur l'ensemble du visage.",
+    results: "Peau visiblement rajeunie, rides atténuées, teint unifié et éclat retrouvé en une seule séance.",
+    price: "Sur devis",
+    duration: "90 min",
+    benefits: [
+      "Traitement complet multi-zones",
+      "Résultats immédiats visibles",
+      "Protocole personnalisé"
+    ],
+    image: "https://store.epotam.com/img/cms/Protocolos/Plasma-froid/protocole-plasma-froid_1.jpg",
+    rating: 5.0,
+    icon: Zap,
+    category: "Premium"
   },
   {
     id: 2,
-    title: "Soin Visage Anti-Acné",
-    description: "Dites adieu à l'acné ! Notre solution élimine boutons et kystes en profondeur, pour une peau nette et saine.",
-    price: 145,
-    priceString: "145€",
-    duration: "40 min",
-    image: "https://img.freepik.com/free-photo/person-dealing-with-rosacea_23-2150478609.jpg?uid=R143971211&ga=GA1.1.1911634789.1729294558&semt=ais_hybrid&w=740"
+    title: "Nettoyage Complet de la Peau",
+    description: "Purification profonde de la peau éliminant impuretés, points noirs et cellules mortes pour une peau parfaitement nette.",
+    results: "Peau purifiée, pores resserrés, teint lumineux et texture lisse au toucher.",
+    price: "À partir de 180€",
+    duration: "60 min",
+    benefits: [
+      "Extraction des impuretés",
+      "Pores visiblement resserrés",
+      "Éclat immédiat"
+    ],
+    image: "https://www.yonko-spa.fr/data/imgProduit/1600x1600/34548-001.jpg",
+    rating: 4.8,
+    icon: Shield,
+    category: "Nettoyage"
   },
   {
     id: 3,
-    title: "Remodelage Post-Grossesse",
-    description: "Redonnez à votre corps sa splendeur d'avant bébé ! Notre solution agit comme une machine à remonter le temps.",
-    price: 250,
-    priceString: "250€",
-    duration: "70 min",
-    image: "https://img.freepik.com/free-photo/intimate-portrait-beautiful-mother-holding-her-young-child_23-2150551743.jpg?uid=R143971211&ga=GA1.1.1911634789.1729294558&semt=ais_hybrid&w=740"
+    title: "Peeling aux Algues",
+    description: "Exfoliation naturelle douce utilisant les propriétés régénérantes des algues marines pour renouveler l'épiderme.",
+    results: "Peau renouvelée, texture affinée, taches atténuées et hydratation optimale.",
+    price: "À partir de 150€",
+    duration: "45 min",
+    benefits: [
+      "Exfoliation 100% naturelle",
+      "Renouvellement cellulaire",
+      "Hydratation marine"
+    ],
+    image: "https://static.wixstatic.com/media/11062b_ee4c6f7007fb49b5ab00657a5be9471a~mv2.jpg/v1/fill/w_640,h_458,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/11062b_ee4c6f7007fb49b5ab00657a5be9471a~mv2.jpg",
+    rating: 4.7,
+    icon: Sun,
+    category: "Peeling"
   },
   {
     id: 4,
-    title: "Lifting Regard Express",
-    description: "Atténue le relâchement cutané (paupières tombantes, bajoues, cou fripé…)",
-    price: 225,
-    priceString: "225€",
-    duration: "25 min",
-    image: "https://img.freepik.com/free-photo/portrait-sensual-brunette-woman-pink-jacket_197531-16810.jpg?uid=R143971211&ga=GA1.1.1911634789.1729294558&semt=ais_hybrid&w=740"
-  },
-  {
-    id: 5,
-    title: "Sculpture du Menton",
-    description: "Votre profil devient une œuvre d'art ! Notre technologie fond les graisses et redessine l'ovale comme un sculpteur.",
-    price: 230,
-    priceString: "230€",
-    duration: "45 min",
-    image: "https://img.freepik.com/free-photo/portrait-young-woman-with-afro-haircut_273609-22077.jpg?uid=R143971211&ga=GA1.1.1911634789.1729294558&semt=ais_hybrid&w=740"
+    title: "Head Spa",
+    description: "Techniques japonaises et coréennes de relaxation du cuir chevelu combinant massage, soins et détente profonde.",
+    results: "Cuir chevelu détendu, circulation stimulée, cheveux fortifiés et stress évacué.",
+    price: "À partir de 120€",
+    duration: "50 min",
+    benefits: [
+      "Relaxation profonde garantie",
+      "Stimulation de la pousse",
+      "Techniques ancestrales"
+    ],
+    image: "https://www.rpurmarseille.fr/public/img/big/IMG0422jpeg_679944b2e4c81.jpeg",
+    rating: 4.9,
+    icon: Brain,
+    category: "Bien-être"
   },
   {
     id: 6,
-    title: "Soin Anti-Âge Global",
-    description: "Lissez rides et ridules pour une peau visiblement plus jeune et éclatante. Passer donc à l'action maintenant !",
-    price: 280,
-    priceString: "280€",
+    title: "Hydraskin",
+    description: "Soin d'hydratation intensive utilisant des actifs de pointe pour restaurer la barrière cutanée.",
+    results: "Peau intensément hydratée, confort retrouvé, rides de déshydratation effacées.",
+    price: "À partir de 130€",
+    duration: "50 min",
+    benefits: [
+      "Hydratation 48h garantie",
+      "Barrière cutanée restaurée",
+      "Confort immédiat"
+    ],
+    image: "https://alfa-laser.com/wp-content/uploads/2020/03/mesotherapie-sans-aiguille-1000x625.jpg",
+    rating: 4.8,
+    icon: Shield,
+    category: "Hydratation"
+  },
+  {
+    id: 7,
+    title: "Hydrayoung Skin",
+    description: "Traitement anti-âge révolutionnaire combinant hydratation et stimulation cellulaire pour une peau plus jeune.",
+    results: "Peau visiblement rajeunie, fermeté retrouvée, rides lissées et éclat de jeunesse.",
+    price: "À partir de 170€",
+    duration: "65 min",
+    benefits: [
+      "Effet anti-âge immédiat",
+      "Stimulation du collagène",
+      "Fermeté restaurée"
+    ],
+    image: "https://thumbs.dreamstime.com/b/face-skincare-beauty-black-woman-using-serum-antiaging-her-skin-studio-orange-background-face-skincare-259251102.jpg",
+    rating: 4.9,
+    icon: Clock,
+    category: "Anti-âge"
+  },
+  {
+    id: 8,
+    title: "Rituel Découverte",
+    description: "Premier soin idéal pour découvrir nos techniques et déterminer le protocole le mieux adapté à votre peau.",
+    results: "Diagnostic complet de votre peau et première amélioration visible de l'éclat.",
+    price: "À partir de 90€",
+    duration: "40 min",
+    benefits: [
+      "Diagnostic personnalisé",
+      "Découverte des techniques",
+      "Prix découverte"
+    ],
+    image: "https://www.lecocondeclea.fr/Files/26668/Img/22/atelier-des-delices-pause-relaxante-extreme-zoom.jpg",
+    rating: 4.5,
+    icon: Sun,
+    category: "Découverte"
+  },
+  {
+    id: 9,
+    title: "Rituel Prestige",
+    description: "Soin haut de gamme combinant les meilleures techniques pour une expérience luxueuse et des résultats exceptionnels.",
+    results: "Transformation complète : peau sublimée, rides effacées, éclat incomparable.",
+    price: "À partir de 250€",
+    duration: "90 min",
+    benefits: [
+      "Expérience luxueuse",
+      "Résultats exceptionnels",
+      "Techniques premium"
+    ],
+    image: "https://www.lecocondeclea.fr/Files/26668/Img/22/atelier-des-delices-pause-relaxante-extreme-zoom.jpg",
+    rating: 5.0,
+    icon: Award,
+    category: "Premium"
+  },
+  {
+    id: 10,
+    title: "Rituel Signature",
+    description: "Soin personnalisé créé spécialement selon vos besoins et objectifs esthétiques spécifiques.",
+    results: "Résultats sur-mesure adaptés à vos attentes et type de peau unique.",
+    price: "À partir de 200€",
+    duration: "75 min",
+    benefits: [
+      "Protocole sur-mesure",
+      "Adaptation complète",
+      "Suivi personnalisé"
+    ],
+    image: "https://www.lecocondeclea.fr/Files/26668/Img/22/atelier-des-delices-pause-relaxante-extreme-zoom.jpg",
+    rating: 4.8,
+    icon: Scissors,
+    category: "Sur-mesure"
+  },
+  {
+    id: 11,
+    title: "Rituel Coréen",
+    description: "Protocole traditionnel coréen modernisé alliant techniques ancestrales et technologies de pointe.",
+    results: "Peau éclatante façon 'glass skin', hydratation optimale et jeunesse retrouvée.",
+    price: "À partir de 180€",
+    duration: "70 min",
+    benefits: [
+      "Technique 'Glass Skin'",
+      "Tradition modernisée",
+      "Éclat exceptionnel"
+    ],
+    image: "https://www.kpops-lifestyle.com/wp-content/uploads/2024/08/1724196326_rituel-de-beaute-coreen-guide-complet-du-soin-de-la-peau-1024x701.jpg",
+    rating: 4.9,
+    icon: Brain,
+    category: "Traditionnel"
+  },
+  {
+    id: 12,
+    title: "Soin Anti-Acné",
+    description: "Traitement spécialisé pour éliminer boutons, points noirs et prévenir les récidives avec des actifs purifiants.",
+    results: "Peau nette, boutons éliminés, pores purifiés et prévention des récidives.",
+    price: "À partir de 160€",
+    duration: "40 min",
+    benefits: [
+      "Élimination des boutons",
+      "Prévention récidives",
+      "Peau assainie"
+    ],
+    image: "https://www.lm-natura.com/wp-content/uploads/2023/09/Acne-severe-cover-660x402.jpg",
+    rating: 4.7,
+    icon: Shield,
+    category: "Problématique"
+  },
+  {
+    id: 13,
+    title: "Lifting du Regard",
+    description: "Traitement spécialisé du contour des yeux pour lifter, raffermir et illuminer le regard instantanément.",
+    results: "Regard ouvert et rajeuni, paupières liftées, rides du contour effacées.",
+    price: "À partir de 200€",
+    duration: "35 min",
+    benefits: [
+      "Effet lifting immédiat",
+      "Regard rajeuni",
+      "Paupières raffermies"
+    ],
+    image: "https://chirurgieesthetiquelavocat.com/images/questions-frequentes/lifting-paupieres-bordeaux.jpg",
+    rating: 4.9,
+    icon: Scissors,
+    category: "Regard"
+  },
+  {
+    id: 14,
+    title: "Soin Visage Complet",
+    description: "Traitement global 3-en-1 combinant nettoyage, soin et protection pour une peau parfaitement entretenue.",
+    results: "Peau nettoyée, nourrie et protégée avec un éclat naturel retrouvé.",
+    price: "À partir de 140€",
+    duration: "55 min",
+    benefits: [
+      "Soin 3-en-1 complet",
+      "Nettoyage + Soin + Protection",
+      "Éclat naturel"
+    ],
+    image: "https://www.bainsdecluny.fr/wp-content/uploads/2024/09/Design-sans-titre-1.png",
+    rating: 4.6,
+    icon: Sun,
+    category: "Complet"
+  },
+  {
+    id: 15,
+    title: "Hydrakids",
+    description: "Soin spécialement conçu pour les enfants avec des produits doux et adaptés à leur peau délicate.",
+    results: "Peau d'enfant protégée, hydratée et apaisée en toute sécurité.",
+    price: "À partir de 60€",
+    duration: "30 min",
+    benefits: [
+      "Spécial enfants",
+      "Produits ultra-doux",
+      "Sécurité garantie"
+    ],
+    image: "https://www.novakid.fr/blog/wp-content/uploads/2023/05/342970862_2062060560651766_3594670216634424754_n.jpg",
+    rating: 4.8,
+    icon: Shield,
+    category: "Enfants"
+  },
+  {
+    id: 16,
+    title: "Soin Sourire",
+    description: "Traitement spécialisé de la zone péri-buccale pour lisser les rides du sourire et redonner jeunesse aux lèvres.",
+    results: "Sourire rajeuni, rides du sourire atténuées, lèvres repulpées naturellement.",
+    price: "À partir de 180€",
+    duration: "40 min",
+    benefits: [
+      "Rides du sourire effacées",
+      "Lèvres repulpées",
+      "Sourire rajeuni"
+    ],
+    image: "https://media.istockphoto.com/id/1289221186/fr/photo/femme-naturel-de-beaut%C3%A9-riant-avec-la-joie.jpg?s=612x612&w=0&k=20&c=dMY7HywEM19TkBkY5FLfg80U2xUti7KCyHy3jQX7jqA=",
+    rating: 4.7,
+    icon: Scissors,
+    category: "Spécialisé"
+  },
+  {
+    id: 17,
+    title: "Traitement Nez",
+    description: "Correction non-chirurgicale du nez pour affiner, redresser ou harmoniser sans intervention invasive.",
+    results: "Nez harmonisé, profil amélioré, résultat naturel sans chirurgie.",
+    price: "À partir de 190€",
+    duration: "30 min",
+    benefits: [
+      "Correction sans chirurgie",
+      "Résultat naturel",
+      "Profil harmonisé"
+    ],
+    image: "https://img.freepik.com/premium-photo/woman-beauty-portrait_864595-361.jpg",
+    rating: 4.8,
+    icon: Brain,
+    category: "Correction"
+  },
+  {
+    id: 18,
+    title: "Soin Post-Grossesse",
+    description: "Traitement spécialisé pour retrouver la fermeté du ventre et atténuer les vergetures après la grossesse.",
+    results: "Ventre raffermie, vergetures atténuées, peau tonifiée et confiance retrouvée.",
+    price: "À partir de 200€",
     duration: "60 min",
-    image: "/images/soinvieillsement.png"
+    benefits: [
+      "Ventre raffermie",
+      "Vergetures atténuées",
+      "Confiance retrouvée"
+    ],
+    image: "https://static.wixstatic.com/media/92ff3c_e73e59a53a2f4e42aa28513f63624e33~mv2.jpg/v1/fill/w_480,h_320,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/92ff3c_e73e59a53a2f4e42aa28513f63624e33~mv2.jpg",
+    rating: 4.9,
+    icon: Award,
+    category: "Post-grossesse"
+  },
+  {
+    id: 19,
+    title: "Traitement Cicatrices",
+    description: "Réparation et atténuation des cicatrices grâce au plasma froid pour retrouver une peau lisse et uniforme.",
+    results: "Cicatrices visiblement atténuées, texture de peau améliorée, uniformité retrouvée.",
+    price: "À partir de 180€",
+    duration: "45 min",
+    benefits: [
+      "Cicatrices atténuées",
+      "Texture améliorée",
+      "Peau uniforme"
+    ],
+    image: "https://www.medespoir.ch/blog/wp-content/uploads/2022/10/cicatrices.png",
+    rating: 4.6,
+    icon: Zap,
+    category: "Réparation"
   }
 ];
 
@@ -91,9 +344,82 @@ const availableHours = [
   '09:00', '10:00', '11:00', '12:00', '14:00', '15:00', '16:00', '17:00', '18:00'
 ];
 
+// Composant Modal d'authentification
+const AuthModal = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) => {
+  return (
+    <AnimatePresence>
+      {isOpen && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+          onClick={onClose}
+        >
+          <motion.div
+            initial={{ scale: 0.95, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            exit={{ scale: 0.95, opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="bg-white rounded-2xl shadow-2xl max-w-md w-full p-8 relative"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+             aria-label='bouton'
+              onClick={onClose}
+              className="absolute top-4 right-4 text-gray-400 hover:text-gray-600 transition-colors"
+            >
+              <X size={24} />
+            </button>
+            
+            <div className="text-center mb-6">
+              <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                <Shield size={32} className="text-primary" />
+              </div>
+              <h3 className="text-2xl font-bold text-gray-800 mb-2">Connexion requise</h3>
+              <p className="text-gray-600">
+                Vous devez être connecté(e) afin d'effectuer une réservation. 
+                Veuillez vous authentifier sur votre espace personnel.
+              </p>
+            </div>
+            
+            <div className="space-y-4">
+              <button
+                onClick={() => window.open('https://app.kriolaplasma.fr', '_blank')}
+                className="w-full bg-gradient-to-r from-primary to-primary-dark text-white py-3 px-6 rounded-lg font-medium hover:shadow-lg transform hover:-translate-y-0.5 transition-all duration-300"
+              >
+                Accéder à mon espace
+              </button>
+              
+              <button
+                onClick={onClose}
+                className="w-full border border-gray-300 text-gray-700 py-3 px-6 rounded-lg font-medium hover:bg-gray-50 transition-colors"
+              >
+                Annuler
+              </button>
+            </div>
+            
+            <div className="mt-6 pt-4 border-t border-gray-200 text-center">
+              <p className="text-sm text-gray-500">
+                Pas encore de compte ? 
+                <button 
+                  onClick={() => window.open('https://app.kriolaplasma.fr/register', '_blank')}
+                  className="text-primary hover:underline ml-1"
+                >
+                  Créer un compte
+                </button>
+              </p>
+            </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+};
+
 const Reservation = () => {
-  const navigate = useNavigate();
-  const { addItem } = useCartStore();
+  // État pour le modal d'authentification
+  const [showAuthModal, setShowAuthModal] = useState<boolean>(false);
   
   // État pour suivre l'étape actuelle du processus de réservation
   const [currentStep, setCurrentStep] = useState<number>(1);
@@ -103,6 +429,12 @@ const Reservation = () => {
   const [selectedDate, setSelectedDate] = useState<string>('');
   const [selectedTime, setSelectedTime] = useState<string>('');
   const [reservationItems, setReservationItems] = useState<ReservationItemData[]>([]);
+  
+  // Fonction pour ouvrir le modal d'authentification
+  const handleReservationClick = (e?: React.MouseEvent) => {
+    if (e) e.preventDefault();
+    setShowAuthModal(true);
+  };
   
   // Générer les dates disponibles (14 jours à partir d'aujourd'hui)
   const generateAvailableDates = (): Array<{ date: Date; formatted: string }> => {
@@ -128,46 +460,27 @@ const Reservation = () => {
   const availableDates = generateAvailableDates();
   
   // Fonction pour ajouter une réservation
-  const addReservation = (): void => {
-    if (selectedService && selectedDate && selectedTime) {
-      const newReservation: ReservationItemData = {
-        serviceId: selectedService.id,
-        serviceName: selectedService.title,
-        price: selectedService.price,
-        priceString: selectedService.priceString,
-        date: selectedDate,
-        time: selectedTime,
-        duration: selectedService.duration,
-        image: selectedService.image
-      };
+  // const addReservation = (): void => {
+  //   if (selectedService && selectedDate && selectedTime) {
+  //     const newReservation: ReservationItemData = {
+  //       serviceId: selectedService.id,
+  //       serviceName: selectedService.title,
+  //       price: selectedService.price,
+  //       date: selectedDate,
+  //       time: selectedTime,
+  //       duration: selectedService.duration,
+  //       image: selectedService.image
+  //     };
       
-      setReservationItems([...reservationItems, newReservation]);
+  //     setReservationItems([...reservationItems, newReservation]);
       
-      // Réinitialiser les sélections pour permettre d'ajouter d'autres réservations
-      setSelectedService(null);
-      setSelectedDate('');
-      setSelectedTime('');
-      setCurrentStep(1);
-    }
-  };
-  
-  // Fonction pour procéder au paiement
-  const proceedToCheckout = (): void => {
-    // Ajouter chaque réservation au panier
-    reservationItems.forEach(item => {
-      addItem({
-        id: item.serviceId,
-        name: item.serviceName,
-        price: item.priceString,
-        priceValue: item.price, // Ajout du prix numérique pour les calculs
-        quantity: 1,
-        image: item.image
-      });
-    });
-    
-    // Rediriger vers la page de paiement
-    navigate('/checkout');
-  };
+  //     // Réinitialiser les sélections pour permettre d'ajouter d'autres réservations
+  //     setSelectedService(null);
+  //     setSelectedDate('');
+  //     setSelectedTime('');
+  //     setCurrentStep(1);
+  //   }
+  // };
   
   // Fonction pour formater la date en français
   const formatDate = (dateString: string): string => {
@@ -309,7 +622,7 @@ const Reservation = () => {
                       
                       {/* Badge de prix */}
                       <div className="absolute top-4 right-4 bg-white/90 backdrop-blur-sm text-primary font-bold px-4 py-2 rounded-full shadow-md">
-                        {service.priceString}
+                        {service.price}
                       </div>
                       
                       {/* Badge de durée */}
@@ -340,7 +653,7 @@ const Reservation = () => {
                         }`}
                         onClick={(e) => {
                           e.stopPropagation();
-                          setSelectedService(service);
+                          handleReservationClick(e);
                         }}
                       >
                         {selectedService?.id === service.id ? (
@@ -358,7 +671,7 @@ const Reservation = () => {
               
               <div className="mt-8 flex justify-end">
                 <button
-                  onClick={() => selectedService && setCurrentStep(2)}
+                  onClick={handleReservationClick}
                   disabled={!selectedService}
                   className={`px-6 py-3 rounded-lg font-medium ${
                     selectedService
@@ -409,7 +722,7 @@ const Reservation = () => {
                   Retour
                 </button>
                 <button
-                  onClick={() => selectedDate && setCurrentStep(3)}
+                  onClick={handleReservationClick}
                   disabled={!selectedDate}
                   className={`px-6 py-3 rounded-lg font-medium ${
                     selectedDate
@@ -460,12 +773,7 @@ const Reservation = () => {
                   Retour
                 </button>
                 <button
-                  onClick={() => {
-                    if (selectedTime) {
-                      addReservation();
-                      setCurrentStep(4);
-                    }
-                  }}
+                  onClick={handleReservationClick}
                   disabled={!selectedTime}
                   className={`px-6 py-3 rounded-lg font-medium ${
                     selectedTime
@@ -528,25 +836,18 @@ const Reservation = () => {
                         </div>
                         
                         <div className="flex flex-col items-end justify-between">
-                          <span className="font-bold text-primary">{item.priceString}</span>
+                          <span className="font-bold text-primary">{item.price}</span>
                           <button
                             onClick={() => {
                               setReservationItems(reservationItems.filter((_, i) => i !== index));
                             }}
-                            className="text-red-500 hover:text-red-700"
+                            className="text-red-500 hover:text-red-700 transition-colors"
                           >
                             Supprimer
                           </button>
                         </div>
                       </div>
                     ))}
-                  </div>
-                  
-                  <div className="mt-6 border-t pt-4">
-                    <div className="flex justify-between text-lg font-bold">
-                      <span>Total</span>
-                      <span className="text-primary">{reservationItems.reduce((total, item) => total + item.price, 0)}€</span>
-                    </div>
                   </div>
                   
                   <div className="mt-8 flex justify-between">
@@ -557,7 +858,7 @@ const Reservation = () => {
                       Ajouter un autre rendez-vous
                     </button>
                     <button
-                      onClick={proceedToCheckout}
+                      onClick={handleReservationClick}
                       className="px-6 py-3 rounded-lg font-medium bg-primary text-white hover:bg-primary-dark transition-colors"
                     >
                       Procéder au paiement
@@ -620,6 +921,9 @@ const Reservation = () => {
           </motion.div>
         </div>
       </div>
+      
+      {/* Modal d'authentification */}
+      <AuthModal isOpen={showAuthModal} onClose={() => setShowAuthModal(false)} />
     </div>
   );
 };

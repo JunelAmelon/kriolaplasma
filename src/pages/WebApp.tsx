@@ -1,47 +1,65 @@
 import { motion } from 'framer-motion';
-import { Smartphone, Star, Shield, Zap, Calendar, Bell } from 'lucide-react';
+import {Star, Shield, Zap, Calendar, Bell } from 'lucide-react';
 
 const WebApp = () => {
   return (
-    <div className="min-h-screen bg-gradient-to-b from-white to-primary/5 pt-32 md:pt-40 pb-16">
-      <div className="container mx-auto px-4 md:px-6">
-        {/* Header - Titre conservé */}
-        <div className="text-center mb-12 md:mb-20">
+    <div className="min-h-screen bg-gradient-to-br from-gray-50 via-white to-primary/5">
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+              {/* Hero Section */}
+              <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="relative bg-gradient-to-br from-gray-50 via-white to-primary/5 rounded-2xl md:rounded-3xl p-6 sm:p-8 md:p-12 lg:p-16 xl:p-20 mb-8 md:mb-16 overflow-hidden"
+        >
+          {/* Éléments décoratifs */}
+          <div className="absolute top-4 left-4 md:top-10 md:left-10 w-12 h-12 md:w-20 md:h-20 bg-primary/10 rounded-full animate-pulse" />
+          <div className="absolute top-8 right-8 md:top-20 md:right-20 w-10 h-10 md:w-16 md:h-16 bg-primary/5 rounded-full animate-bounce" style={{ animationDelay: '1s' }} />
+          <div className="absolute bottom-4 left-8 md:bottom-10 md:left-20 w-8 h-8 md:w-12 md:h-12 bg-primary/10 rounded-full animate-pulse" style={{ animationDelay: '2s' }} />
+          <div className="absolute bottom-8 right-4 md:bottom-20 md:right-10 w-14 h-14 md:w-24 md:h-24 bg-primary/5 rounded-full animate-bounce" style={{ animationDelay: '0.5s' }} />
+          
+          {/* Badges décoratifs */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/80 backdrop-blur-sm border border-primary/10 mb-6 md:mb-8 shadow-sm"
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ delay: 0.5 }}
+            className="hidden md:block absolute top-4 right-4 md:top-8 md:right-8 bg-white/80 backdrop-blur-sm px-2 py-1 md:px-4 md:py-2 rounded-full border border-primary/10 text-xs md:text-sm font-medium text-primary"
           >
-            <Smartphone size={16} className="text-primary" />
-            <span className="text-sm font-medium text-primary tracking-wider">
-              APPLICATION MOBILE & WEB
-            </span>
+            📱 Mobile & Web
           </motion.div>
           
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2, duration: 0.6 }}
-            className="text-3xl md:text-4xl lg:text-5xl font-bold mb-6"
+          <motion.div
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ delay: 0.7 }}
+            className="hidden md:block absolute bottom-4 left-4 md:bottom-8 md:left-8 bg-white/80 backdrop-blur-sm px-2 py-1 md:px-4 md:py-2 rounded-full border border-primary/10 text-xs md:text-sm font-medium text-primary"
           >
-            <span className="bg-gradient-to-r from-gray-900 to-gray-700 bg-clip-text text-transparent">
-              Votre Beauté
-            </span>
-            <span className="block mt-2 bg-gradient-to-r from-primary to-primary-dark bg-clip-text text-transparent">
-              Entre Vos Mains
-            </span>
-          </motion.h1>
+            🔒 Sécurisé
+          </motion.div>
           
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3, duration: 0.6 }}
-            className="text-gray-600 max-w-2xl mx-auto text-base md:text-lg"
-          >
-            Gérez vos rendez-vous, suivez vos traitements et restez connecté avec votre programme de soins personnalisé.
-          </motion.p>
-        </div>
+          <div className="relative z-10 text-center">
+            <motion.h1
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.2 }}
+              className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold mb-4 md:mb-6"
+            >
+              <span className="bg-gradient-to-r from-primary via-primary to-primary-dark bg-clip-text text-transparent">
+                Votre Beauté
+              </span>
+              <br />
+              <span className="text-gray-800">Entre Vos Mains</span>
+            </motion.h1>
+            
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.4 }}
+              className="text-sm sm:text-base md:text-lg lg:text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed px-4 md:px-0"
+            >
+              Gérez vos rendez-vous, suivez vos traitements et restez connecté avec votre programme de soins personnalisé
+            </motion.p>
+          </div>
+        </motion.div>
 
         {/* Section App Preview - Optimisée mobile */}
         <div className="relative mb-16 md:mb-24">
@@ -152,12 +170,12 @@ const WebApp = () => {
               <div className="bg-white p-3 rounded-lg shadow-sm hover:shadow-md transition-all duration-300 flex items-center gap-3 border border-gray-200 hover:border-gray-300">
                 <div className="p-1 rounded-md bg-gray-100 group-hover:bg-gray-200 transition-colors">
                   <div className="p-1 rounded-md bg-gray-100 group-hover:bg-gray-200 transition-colors">
-  <img
-    src="https://cdn-icons-png.flaticon.com/512/179/179309.png"
-    alt="App Store"
-    className="h-6 w-6"
-  />
-</div>
+                    <img
+                      src="https://cdn-icons-png.flaticon.com/512/179/179309.png"
+                      alt="App Store"
+                      className="h-6 w-6"
+                    />
+                  </div>
                 </div>
                 <div className="text-left">
                   <div className="text-xs text-gray-500">Télécharger sur</div>
@@ -175,12 +193,12 @@ const WebApp = () => {
               <div className="bg-white p-3 rounded-lg shadow-sm hover:shadow-md transition-all duration-300 flex items-center gap-3 border border-gray-200 hover:border-gray-300">
                 <div className="p-1 rounded-md bg-gray-100 group-hover:bg-gray-200 transition-colors">
                   <div className="p-1 rounded-md bg-gray-100 group-hover:bg-gray-200 transition-colors">
-  <img
-    src="https://cdn-icons-png.flaticon.com/512/732/732208.png"
-    alt="Google Play"
-    className="h-6 w-6"
-  />
-</div>
+                    <img
+                      src="https://cdn-icons-png.flaticon.com/512/732/732208.png"
+                      alt="Google Play"
+                      className="h-6 w-6"
+                    />
+                  </div>
                 </div>
                 <div className="text-left">
                   <div className="text-xs text-gray-500">Disponible sur</div>
@@ -204,7 +222,7 @@ const WebApp = () => {
             Accéder à la version web
           </a>
         </motion.div>
-      </div>
+      </main>
     </div>
   );
 };

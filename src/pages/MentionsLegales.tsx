@@ -58,8 +58,9 @@ const MentionsLegales = () => {
                 <p><strong>Raison sociale :</strong> Kriola Plasma</p>
                 <p><strong>Forme juridique :</strong> SARL</p>
                 <p><strong>Capital social :</strong> 10 000€</p>
-                <p><strong>SIRET :</strong> 123 456 789 00012</p>
-                <p><strong>Adresse :</strong> 123 Avenue des Soins, 75001 Paris, France</p>
+                <p><strong>SIREN :</strong> 943256685 APE 96.04Z</p>
+                <p><strong>NUMERO DE CONTRAT: </strong>  278405964 ADRESSE CENTRE 16</p>
+                <p><strong>Adresse :</strong>16 RUE ERNEST RENAN 94700 MAISONS-ALFORT</p>
                 <p><strong>Téléphone :</strong>+33 6 29 50 03 38</p>
                 <p><strong>Email :</strong> contact@kriolaplasma.com</p>
                 <p><strong>Directeur de la publication :</strong> Kriola Plasma</p>

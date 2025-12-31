@@ -9,7 +9,7 @@ export default {
         'primary-dark': '#8c5b40',
       },
       fontFamily: {
-        sans: ['Outfit', 'Plus Jakarta Sans', 'sans-serif'],
+        'futura': ['Futura LT W01 Light Oblique', 'sans-serif'],
       },
       animation: {
         'spin-slow': 'spin 20s linear infinite',

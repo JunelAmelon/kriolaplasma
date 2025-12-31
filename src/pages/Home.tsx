@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { useState } from 'react';
-import { ChevronRight, Star, ArrowRight, Award, Clock, Shield, ShoppingBag, Sparkles, Zap, Scissors, Brain, Sun, Check, Smartphone, Heart } from 'lucide-react';
+import { ChevronRight, Star, ArrowRight, Award, Scissors, Eye, Clock, Heart, Shield, ShoppingBag, Sparkles, Zap, Sun, Check, Smartphone} from 'lucide-react';
 import { Link } from 'react-router-dom';
 import ProductCard from '../components/ProductCard';
 import Cart from '../components/Cart';
@@ -17,135 +17,286 @@ import 'swiper/css/navigation';
 // Styles personnalisés pour l'animation de zoom lent
 import '../styles/hero-animations.css';
 
+// const services = [
+//   {
+//     id: 1,
+//     title: "Plasma Combo",
+//     description: "Traitement premium combinant plusieurs techniques de plasma froid pour un résultat optimal sur l'ensemble du visage.",
+//     results: "Peau visiblement rajeunie, rides atténuées, teint unifié et éclat retrouvé en une seule séance.",
+//     price: "Sur devis",
+//     duration: "90 min",
+//     benefits: [
+//       "Traitement complet multi-zones",
+//       "Résultats immédiats visibles",
+//       "Protocole personnalisé"
+//     ],
+//     image: "https://store.epotam.com/img/cms/Protocolos/Plasma-froid/protocole-plasma-froid_1.jpg",
+//     rating: 5.0,
+//     icon: Zap,
+//     category: "Premium"
+//   },
+//   {
+//     id: 2,
+//     title: "Nettoyage Complet de la Peau",
+//     description: "Purification profonde de la peau éliminant impuretés, points noirs et cellules mortes pour une peau parfaitement nette.",
+//     results: "Peau purifiée, pores resserrés, teint lumineux et texture lisse au toucher.",
+//     price: "À partir de 180€",
+//     duration: "60 min",
+//     benefits: [
+//       "Extraction des impuretés",
+//       "Pores visiblement resserrés",
+//       "Éclat immédiat"
+//     ],
+//     image: "https://www.yonko-spa.fr/data/imgProduit/1600x1600/34548-001.jpg",
+//     rating: 4.8,
+//     icon: Shield,
+//     category: "Nettoyage"
+//   },
+//   {
+//     id: 3,
+//     title: "Peeling aux Algues",
+//     description: "Exfoliation naturelle douce utilisant les propriétés régénérantes des algues marines pour renouveler l'épiderme.",
+//     results: "Peau renouvelée, texture affinée, taches atténuées et hydratation optimale.",
+//     price: "À partir de 150€",
+//     duration: "45 min",
+//     benefits: [
+//       "Exfoliation 100% naturelle",
+//       "Renouvellement cellulaire",
+//       "Hydratation marine"
+//     ],
+//     image: "https://static.wixstatic.com/media/11062b_ee4c6f7007fb49b5ab00657a5be9471a~mv2.jpg/v1/fill/w_640,h_458,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/11062b_ee4c6f7007fb49b5ab00657a5be9471a~mv2.jpg",
+//     rating: 4.7,
+//     icon: Sun,
+//     category: "Peeling"
+//   },
+//   {
+//     id: 4,
+//     title: "Head Spa",
+//     description: "Techniques japonaises et coréennes de relaxation du cuir chevelu combinant massage, soins et détente profonde.",
+//     results: "Cuir chevelu détendu, circulation stimulée, cheveux fortifiés et stress évacué.",
+//     price: "À partir de 120€",
+//     duration: "50 min",
+//     benefits: [
+//       "Relaxation profonde garantie",
+//       "Stimulation de la pousse",
+//       "Techniques ancestrales"
+//     ],
+//     image: "https://www.rpurmarseille.fr/public/img/big/IMG0422jpeg_679944b2e4c81.jpeg",
+//     rating: 4.9,
+//     icon: Brain,
+//     category: "Bien-être"
+//   },
+//   {
+//     id: 6,
+//     title: "Hydraskin",
+//     description: "Soin d'hydratation intensive utilisant des actifs de pointe pour restaurer la barrière cutanée.",
+//     results: "Peau intensément hydratée, confort retrouvé, rides de déshydratation effacées.",
+//     price: "À partir de 130€",
+//     duration: "50 min",
+//     benefits: [
+//       "Hydratation 48h garantie",
+//       "Barrière cutanée restaurée",
+//       "Confort immédiat"
+//     ],
+//     image: "https://alfa-laser.com/wp-content/uploads/2020/03/mesotherapie-sans-aiguille-1000x625.jpg",
+//     rating: 4.8,
+//     icon: Shield,
+//     category: "Hydratation"
+//   },
+//   {
+//     id: 7,
+//     title: "Hydrayoung Skin",
+//     description: "Traitement anti-âge révolutionnaire combinant hydratation et stimulation cellulaire pour une peau plus jeune.",
+//     results: "Peau visiblement rajeunie, fermeté retrouvée, rides lissées et éclat de jeunesse.",
+//     price: "À partir de 170€",
+//     duration: "65 min",
+//     benefits: [
+//       "Effet anti-âge immédiat",
+//       "Stimulation du collagène",
+//       "Fermeté restaurée"
+//     ],
+//     image: "https://thumbs.dreamstime.com/b/face-skincare-beauty-black-woman-using-serum-antiaging-her-skin-studio-orange-background-face-skincare-259251102.jpg",
+//     rating: 4.9,
+//     icon: Clock,
+//     category: "Anti-âge"
+//   }
+// ];
+
 const services = [
   {
-    title: "Repousse Capillaire Intense",
-    description: "Redonnez vie à vos cheveux avec notre traitement exclusif qui stimule la repousse et fortifie le cuir chevelu.",
-    icon: Zap,
-    price: "À partir de 210€ la séance",
-    duration: "55 min",
+    id: 1,
+    title: "Plasma froid russe Combo",
+    description: "Traitement haute technologie par plasma froid ciblant le visage ou le corps avec personnalisation avancée.",
+    results: "Peau régénérée, texture améliorée, zones traitées visiblement corrigées.",
+    price: "400€ visage / 600€ corps",
+    duration: "Selon protocole",
     benefits: [
-      "Jusqu'à 120 nouveaux cheveux/cm²*",
-      "Arrêt de la chute en 3 semaines",
-      "Solution personnalisée selon votre type de calvitie"
+      "Traitement multi-zones",
+      "Résultats progressifs et durables",
+      "Personnalisation possible"
     ],
-    image: "https://img.freepik.com/free-photo/portrait-young-beautiful-woman-with-moisturizing-cream_23-2150331756.jpg?t=st=1744189377~exp=1744192977~hmac=c796dd7546bd033bf4d9158f581966e65ee558e205a98e1d0dd4130c4e44b587&w=996",
-    rating: 4.9,
-    special: "🔴 Offre lancement : Diagnostic capillaire gratuit"
+    image: "https://store.epotam.com/img/cms/Protocolos/Plasma-froid/protocole-plasma-froid_1.jpg",
+    rating: 5.0,
+    icon: Zap,
+    category: "Technologie"
   },
   {
-    title: "Soin Visage Anti-Acné",
-    description: "Dites adieu à l’acné ! Notre solution élimine boutons et kystes en profondeur, pour une peau nette et saine.",
+    id: 2,
+    title: "HydraFlash",
+    description: "Nettoyage doux du visage pour adultes avec double nettoyage, gommage, hydratation et modelage relaxant.",
+    results: "Peau nette, douce, fraîche et hydratée.",
+    price: "50€",
+    duration: "30 min",
+    benefits: [
+      "Nettoyage doux",
+      "Hydratation immédiate",
+      "Moment détente express"
+    ],
+    image: "https://www.bainsdecluny.fr/wp-content/uploads/2024/09/Design-sans-titre-1.png",
+    rating: 4.7,
+    icon: Sun,
+    category: "Adulte"
+  },
+  {
+    id: 3,
+    title: "Hydrakids",
+    description: "Nettoyage doux du visage pour enfants dès 6 ans avec produits ultra-doux.",
+    results: "Peau protégée, hydratée et apaisée en toute sécurité.",
+    price: "30€",
+    duration: "30 min",
+    benefits: [
+      "Spécial enfants",
+      "Produits adaptés",
+      "Sécurité garantie"
+    ],
+    image: "https://www.novakid.fr/blog/wp-content/uploads/2023/05/342970862_2062060560651766_3594670216634424754_n.jpg",
+    rating: 4.8,
     icon: Shield,
-    price: "À partir de 145€ la séance",
+    category: "Enfants"
+  },
+  {
+    id: 4,
+    title: "Hydrapure Skin",
+    description: "Soin inspiré de l’hydrafacial pour nettoyer, exfolier, hydrater et restaurer la barrière cutanée.",
+    results: "Peau intensément hydratée, éclat retrouvée, grain de peau affiné.",
+    price: "100€",
+    duration: "50 min",
+    benefits: [
+      "Hydratation intense",
+      "Barrière cutanée restaurée",
+      "Résultats immédiats"
+    ],
+    image: "https://alfa-laser.com/wp-content/uploads/2020/03/mesotherapie-sans-aiguille-1000x625.jpg",
+    rating: 4.9,
+    icon: Shield,
+    category: "Hydratation"
+  },
+  {
+    id: 5,
+    title: "HydraYoung Skin",
+    description: "Soin hydratant anti-âge combinant stimulation cellulaire et régénération cutanée.",
+    results: "Peau rajeunie, rides lissées, fermeté retrouvée.",
+    price: "À partir de 130€",
+    duration: "80 min",
+    benefits: [
+      "Effet anti-âge",
+      "Stimulation du collagène",
+      "Éclat jeunesse"
+    ],
+    image: "https://thumbs.dreamstime.com/b/face-skincare-beauty-black-woman-using-serum-antiaging-her-skin-studio-orange-background-face-skincare-259251102.jpg",
+    rating: 5.0,
+    icon: Clock,
+    category: "Anti-âge"
+  },
+  {
+    id: 6,
+    title: "SOS Acné",
+    description: "Traitement ciblé des problématiques acnéiques, visage ou corps, selon le degré d’inflammation.",
+    results: "Inflammations réduites, peau assainie, amélioration visible.",
+    price: "À partir de 150€",
+    duration: "Selon zone",
+    benefits: [
+      "Traitement ciblé",
+      "Réduction des inflammations",
+      "Résultats progressifs"
+    ],
+    image: "https://www.lm-natura.com/wp-content/uploads/2023/09/Acne-severe-cover-660x402.jpg",
+    rating: 4.9,
+    icon: Shield,
+    category: "Problématique"
+  },
+  {
+    id: 7,
+    title: "Suis-moi du Regard",
+    description: "Traitement du contour des yeux, paupières ou cernes pour un regard reposé et lumineux.",
+    results: "Regard défatigué, zones lissées et revitalisées.",
+    price: "300€",
     duration: "40 min",
     benefits: [
-      "Résultats visibles dès 72h",
-      "Technique anti-récidive brevetée",
-      "Peau unifiée sans effets secondaires"
+      "Contour yeux sublimé",
+      "Effet visible",
+      "Traitement ciblé"
     ],
-    image: "https://img.freepik.com/free-photo/person-dealing-with-rosacea_23-2150478609.jpg?uid=R143971211&ga=GA1.1.1911634789.1729294558&semt=ais_hybrid&w=740",
-    rating: 4.8,
-    testimonial: "\"Enfin libérée après 15 ans d'acné !\" - Sophie, 32 ans"
-  },
-  {
-    title: "Remodelage Post-Grossesse",
-    description: "Redonnez à votre corps sa splendeur d'avant bébé ! Notre combo magique agit comme une machine à remonter le temps.",
-    icon: Award,
-    price: "À partir de 250€ la séance",
-    duration: "70 min",
-    benefits: [
-      "Ventre raffermi comme au lycée",
-      "Vergetures atténuées à 95%",
-      "Stimulation naturelle du collagène"
-    ],
-    image: "https://img.freepik.com/free-photo/intimate-portrait-beautiful-mother-holding-her-young-child_23-2150551743.jpg?uid=R143971211&ga=GA1.1.1911634789.1729294558&semt=ais_hybrid&w=740",
+    image: "https://chirurgieesthetiquelavocat.com/images/questions-frequentes/lifting-paupieres-bordeaux.jpg",
     rating: 5.0,
-    urgency: "🌟 Offre spéciale jeunes mamans"
+    icon: Eye,
+    category: "Regard"
   },
   {
-    title: "Lifting Regard Express",
-    description: "Atténue le relâchement cutané (paupières tombantes, bajoues, cou fripé…)",
+    id: 8,
+    title: "Beau Sourire",
+    description: "Traitement ciblé des rides du sourire et zones péri-buccales.",
+    results: "Sourire adouci, traits détendus.",
+    price: "200€ / zone",
+    duration: "40 min",
+    benefits: [
+      "Rides atténuées",
+      "Zone ciblée",
+      "Résultat naturel"
+    ],
+    image: "https://png.pngtree.com/thumb_back/fh260/background/20230612/pngtree-woman-who-laughs-is-smiling-image_2930565.jpg",
+    rating: 4.8,
     icon: Scissors,
-    price: "À partir de 225€ la séance.",
-    duration: "25 min",
-    benefits: [
-      "Lisse les rides et ridules",
-      "Redéfinit les contours du visage (ovale, pommettes, paupières, front…)",
-      "Donne un coup d’éclat général"
-    ],
-    image: "https://img.freepik.com/free-photo/portrait-sensual-brunette-woman-pink-jacket_197531-16810.jpg?uid=R143971211&ga=GA1.1.1911634789.1729294558&semt=ais_hybrid&w=740",
-    rating: 4.9,
-    highlight: "💫 Le plus demandé en institut"
-  },
-  {
-    title: "Sculpture du Menton",
-    description: "Votre profil devient une œuvre d'art ! Notre technologie fond les graisses et redessine l'ovale comme un sculpteur.",
-    icon: Brain,
-    price: "À partir de 230€ la séance",
-    duration: "45 min",
-    benefits: [
-      "Contour de mâchoire ciselé",
-      "Peau ultra-tonique",
-      "Résultats comparables à une liposuccion"
-    ],
-    image: "https://img.freepik.com/free-photo/portrait-young-woman-with-afro-haircut_273609-22077.jpg?uid=R143971211&ga=GA1.1.1911634789.1729294558&semt=ais_hybrid&w=740",
-    rating: 4.7,
-    guarantee: "🎯 Résultats cliniquement prouvés"
-  },
-  {
-    title: "Soin Anti-Âge Global",
-    description: "Lissez rides et ridules pour une peau visiblement plus jeune et éclatante.",
-    icon: Clock,
-    price: "À partir de 280€ la séance",
-    duration: "60 min",
-    benefits: [
-      "Rides effacées jusqu'à 80%",
-      "Effet lifting instantané",
-      "Protection anti-âge longue durée"
-    ],
-    image: "/images/soinvieillsement.png",
-    rating: 4.9,
-    badge: "🏆 Prix de l'innovation esthétique 2024"
+    category: "Ciblé"
   }
 ];
-
 
 
 const products = [
   {
     id: 1,
-    name: "Sérum Anti-âge Premium",
-    price: "89€",
-    rating: 5,
-    image: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&q=80",
-    description: "Formule avancée enrichie en peptides et acide hyaluronique"
+    name: "Crème corporelle hydratante",
+    price: "27€", // PPC
+    rating: 4.9,
+    image: "/images/produit/produit1.png",
+    description: "Hydrate intensément la peau grâce à l’huile de Muña pure de la Sierra."
   },
   {
     id: 2,
-    name: "Crème Régénérante Nuit",
-    price: "75€",
-    rating: 4.5,
-    image: "https://images.unsplash.com/photo-1611080626919-7cf5a9dbab5b?auto=format&fit=crop&q=80",
-    description: "Réparation intense pendant votre sommeil"
+    name: "Gommage corporel exfoliant",
+    price: "25,40€", // PPC Savon exfoliant
+    rating: 4.8,
+    image: "/images/produit/produit2.png",
+    description: "Exfolie en douceur tout en nourrissant grâce à l’huile naturelle d’Uñasha précieuse."
   },
   {
     id: 3,
-    name: "Huile Capillaire Fortifiante",
-    price: "65€",
-    rating: 4.8,
-    image: "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&q=80",
-    description: "Stimule la croissance et renforce les cheveux"
+    name: "Crème hydratante (peaux normales à grasses)",
+    price: "25€", // PPC Crème Hydratante Peau Mixte
+    rating: 4.7,
+    image: "/images/produit/produit3.png",
+    description: "Hydrate et régule le sébum avec l’huile de Muña de haute qualité."
   },
   {
     id: 4,
-    name: "Masque Hydratant Intense",
-    price: "45€",
-    rating: 4.7,
-    image: "https://images.unsplash.com/photo-1601049676869-702ea24cfd58?auto=format&fit=crop&q=80",
-    description: "Hydratation profonde et éclat immédiat"
+    name: "Crème hydratante",
+    price: "25€", // PPC Crème d'ungurahui Peau sensible
+    rating: 4.6,
+    image: "/images/produit/produit4.png",
+    description: "Nourrit profondément la peau grâce aux bienfaits de l’ungurahui de la forêt péruvienne."
   }
 ];
+
 
 const Home = () => {
   const [isCartOpen, setIsCartOpen] = useState(false);
@@ -155,203 +306,215 @@ const Home = () => {
     <>
 
       {/* Hero Section */}
-      <section className="relative min-h-screen flex items-center overflow-hidden bg-gray-900">
-        {/* Carrousel d'images en arrière-plan */}
-        <div className="absolute inset-0 z-0">
-          <Swiper
-            modules={[Autoplay, EffectFade]}
-            effect={'fade'}
-            slidesPerView={1}
-            loop={true}
-            speed={1500}
-            autoplay={{
-              delay: 5000,
-              disableOnInteraction: false,
-            }}
-            pagination={{
-              el: '.hero-pagination',
-              clickable: true,
-              renderBullet: (_, className) => {
-                return `<span class="${className}"></span>`;
-              },
-            }}
-            className="h-full w-full"
-          >
-            <SwiperSlide className="h-full w-full">
-              <div className="relative h-full w-full">
-                <img
-                  src="https://img.freepik.com/free-photo/person-getting-micro-needling-beauty-treatment_23-2149334293.jpg?uid=R143971211&ga=GA1.1.1911634789.1729294558&w=740"
-                  alt="Traitement de beauté par micro-needling"
-                  className="w-full h-full object-cover object-center transition-transform duration-10000 animate-slow-zoom"
-                />
-                <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-black/60 to-black/90" />
-              </div>
-            </SwiperSlide>
-            
-            <SwiperSlide className="h-full w-full">
-              <div className="relative h-full w-full">
-                <img
-                  src="https://img.freepik.com/free-photo/adult-male-getting-hair-loss-treatment_23-2149152775.jpg?uid=R143971211&ga=GA1.1.1911634789.1729294558&w=740"
-                  alt="Traitement contre la perte de cheveux"
-                  className="w-full h-full object-cover object-center transition-transform duration-10000 animate-slow-zoom"
-                />
-                <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-black/60 to-black/90" />
-              </div>
-            </SwiperSlide>
-            
-            <SwiperSlide className="h-full w-full">
-              <div className="relative h-full w-full">
-                <img
-                  src="https://img.freepik.com/free-photo/person-enjoying-scalp-massage-spa_23-2151454837.jpg"
-                  alt="Massage du cuir chevelu en spa"
-                  className="w-full h-full object-cover object-center transition-transform duration-10000 animate-slow-zoom"
-                />
-                <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-black/60 to-black/90" />
-              </div>
-            </SwiperSlide>
-          </Swiper>
-          
-          {/* Indicateurs de pagination personnalisu00e9s */}
-          <div className="hero-pagination absolute bottom-10 left-1/2 transform -translate-x-1/2 z-20 flex gap-2"></div>
-          
-          {/* Overlay du00e9coratif pour ajouter du style */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/40 to-black/30 z-10"></div>
-        </div>
+{/* Hero Section */}
+<section className="relative min-h-screen flex items-center overflow-hidden bg-gray-900">
+  {/* Carrousel d'images en arrière-plan */}
+  <div className="absolute inset-0 z-0">
+    <Swiper
+      modules={[Autoplay, EffectFade]}
+      effect={'fade'}
+      slidesPerView={1}
+      loop={true}
+      speed={1500}
+      autoplay={{
+        delay: 5000,
+        disableOnInteraction: false,
+      }}
+      pagination={{
+        el: '.hero-pagination',
+        clickable: true,
+        renderBullet: (_, className) => `<span class="${className}"></span>`,
+      }}
+      className="h-full w-full"
+    >
+      {[
+        {
+          src: "https://static.wixstatic.com/media/92d7f4_ae2fd4669f3947a28ec1b95b8680878f~mv2.jpg/v1/fill/w_980,h_653,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/92d7f4_ae2fd4669f3947a28ec1b95b8680878f~mv2.jpg",
+          alt: "Traitement de beauté par micro-needling"
+        },
+        {
+          src: "https://static.wixstatic.com/media/115b2b_25894215ae1442f0b72c5634f209a577~mv2.jpg/v1/fill/w_1732,h_1162,al_c/115b2b_25894215ae1442f0b72c5634f209a577~mv2.jpg",
+          alt: "Traitement contre la perte de cheveux"
+        },
+        {
+          src: "https://www.supersmart.com/data/images/blog/femme-vieillissement-peau.jpg",
+          alt: "Plasma froid russe pour ralentir le vieillissement"
+        }
+      ].map((slide, i) => (
+        <SwiperSlide key={i} className="h-full w-full">
+          <div className="relative w-full h-full aspect-[16/9]">
+            <img
+              src={slide.src}
+              alt={slide.alt}
+              className="
+                w-full h-full
+        object-cover
+        object-center
+                transition-transform duration-10000 animate-slow-zoom
+              "
+            />
+            <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-black/60 to-black/90" />
+          </div>
+        </SwiperSlide>
+      ))}
+    </Swiper>
+
+    {/* Pagination personnalisée */}
+    <div className="hero-pagination absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex gap-2"></div>
+
+    {/* Overlay décoratif */}
+    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/40 to-black/30 z-10"></div>
+  </div>
 
   {/* Contenu principal */}
-  <div className="relative z-10 container mx-auto px-6 py-24">
-    <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center max-w-7xl mx-auto">
+  <div className="relative z-10 container mx-auto px-4 sm:px-6 py-16 sm:py-24">
+    <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 sm:gap-16 items-center max-w-7xl mx-auto">
       
-      {/* Colonne texte (inchangée) */}
-      <div className="max-w-2xl space-y-8">
+      {/* Colonne texte */}
+      <div className="max-w-2xl space-y-6 sm:space-y-8">
         <div className="flex items-center gap-3">
           <div className="w-8 h-px bg-primary"></div>
-          <span className="text-sm font-medium text-primary/90 tracking-widest">TECHNOLOGIE BREVETÉE</span>
+          <span className="text-xs sm:text-sm font-medium text-primary/90 tracking-widest">
+            TECHNOLOGIE BREVETÉE
+          </span>
         </div>
 
-        <h1 className="text-4xl md:text-5xl font-bold text-white leading-tight">
+        <h1 className="text-3xl sm:text-5xl font-bold text-white leading-snug sm:leading-tight">
           <span className="block">Plasma froid russe :</span>
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-primary-light">la solution ultime</span>
+          <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-primary-light">
+            la solution ultime
+          </span>
         </h1>
 
-        <p className="text-lg text-gray-300 leading-relaxed">
-          Peau abîmée ? Cheveux fins ? Silhouette relâchée ?
-          Notre plasma médical fait ce que la chirurgie ne peut pas.
-        </p>
+        <div className="text-base sm:text-lg text-gray-300 leading-relaxed text-left sm:text-justify space-y-2 sm:space-y-3">
+  <p>Votre peau ? Vos cheveux ? Votre silhouette ?</p>
+  <p className="font-semibold text-white">Méritent mieux qu'une opération !</p>
+  <p>
+    Découvrez la puissance régénérante du <strong className="text-[#ee8d0e]">plasma</strong>.
+  </p>
+  <p>
+    Sans chirurgie, sans contraintes, notre technologie révolutionnaire vous offre des résultats incomparables.
+  </p>
+</div>
+
 
         <div className="flex flex-col sm:flex-row gap-4 pt-4">
           <Link
             to="/reservation"
-            className="px-8 py-4 bg-primary hover:bg-primary-dark text-white font-medium rounded-lg transition-all duration-300 flex items-center justify-center gap-2 shadow-lg hover:shadow-xl hover:scale-[1.02]"
+            className="px-6 py-3 sm:px-8 sm:py-4 bg-primary hover:bg-primary-dark text-white font-medium rounded-lg transition-all duration-300 flex items-center justify-center gap-2 shadow-lg hover:shadow-xl hover:scale-[1.02]"
           >
             Consultation gratuite
             <ArrowRight className="h-5 w-5" />
           </Link>
           <Link
             to="/services"
-            className="px-8 py-4 bg-transparent text-white font-medium rounded-lg border-2 border-white/20 hover:border-white/40 transition-all duration-300 flex items-center justify-center gap-2 backdrop-blur-sm"
+            className="px-6 py-3 sm:px-8 sm:py-4 bg-transparent text-white font-medium rounded-lg border-2 border-white/20 hover:border-white/40 transition-all duration-300 flex items-center justify-center gap-2 backdrop-blur-sm"
           >
             Nos services
           </Link>
         </div>
       </div>
+      
+{/* Colonne témoignages animés */}
+<div className="relative h-[250px] w-full">
+  {/* Élément décoratif */}
+  <div className="absolute -right-20 top-1/2 transform -translate-y-1/2 w-64 h-64 rounded-full bg-primary/10 blur-3xl"></div>
 
-      {/* Colonne témoignages animés */}
-      <div className="relative h-[250px] w-full">
-        {/* Élément décoratif */}
-        <div className="absolute -right-20 top-1/2 transform -translate-y-1/2 w-64 h-64 rounded-full bg-primary/10 blur-3xl"></div>
-        
-        {/* Conteneur des témoignages */}
-        <div className="relative h-full w-full max-w-xs mx-auto lg:ml-auto">
-          {/* Témoignages */}
-          {/* Témoignages avec animation fade in/out */}
-          {[
-            {
-              id: 1,
-              name: "Sophie D.",
-              avatar: "https://randomuser.me/api/portraits/women/44.jpg",
-              role: "Client visage",
-              quote: "Après 3 séances, ma peau a retrouvé une fermeté incroyable. Plus besoin de filer chez le chirurgien !",
-              rating: 5
-            },
-            {
-              id: 2,
-              name: "Marc T.",
-              avatar: "https://randomuser.me/api/portraits/men/32.jpg",
-              role: "Client capillarité",
-              quote: "Mes cheveux avaient beaucoup souffert. Aujourd'hui ils sont plus forts et plus denses. Magique !",
-              rating: 5
-            },
-            {
-              id: 3,
-              name: "Élodie P.",
-              avatar: "https://randomuser.me/api/portraits/women/68.jpg",
-              role: "Client corps",
-              quote: "Le plasma a redessiné ma silhouette naturellement. Un vrai coup de jeune sans bistouri !",
-              rating: 4
-            },
-            {
-              id: 4,
-              name: "Nathalie B.",
-              avatar: "https://randomuser.me/api/portraits/women/65.jpg",
-              role: "Client visage & corps",
-              quote: "À 52 ans, je n'avais jamais osé la chirurgie. Le plasma m'a redonné confiance en moi.",
-              rating: 5
-            }
-          ].map((testimonial, index) => (
-            <motion.div
-              key={testimonial.id}
-              className="absolute inset-0 bg-white/90 backdrop-blur-md rounded-2xl shadow-2xl p-4 flex flex-col"
-              initial={{ opacity: 0, x: 100 }}
-              animate={{ 
-                opacity: [0, 1, 1, 0],
-                x: [100, 0, 0, -100]
-              }}
-              transition={{ 
-                duration: 8, // Durée totale de l'animation
-                ease: "easeInOut",
-                repeat: Infinity,
-                repeatDelay: 16, // Attendre que tous les témoignages soient passés
-                times: [0, 0.1, 0.9, 1],
-                delay: index * 8 // Chaque témoignage attend que le précédent soit terminé
-              }}
-            >
-              <div className="flex items-center gap-2 mb-3">
-                <img 
-                  src={testimonial.avatar} 
-                  alt={testimonial.name} 
-                  className="w-10 h-10 rounded-full object-cover border-2 border-primary/20"
-                />
-                <div>
-                  <h4 className="font-bold text-gray-900">{testimonial.name}</h4>
-                  <p className="text-sm text-primary">{testimonial.role}</p>
-                </div>
-              </div>
-              
-              <div className="flex mb-2">
-                {[...Array(5)].map((_, i) => (
-                  <Star 
-                    key={i} 
-                    className={`h-5 w-5 ${i < testimonial.rating ? 'text-yellow-400 fill-yellow-400' : 'text-gray-300'}`} 
-                  />
-                ))}
-              </div>
-              
-              <p className="text-gray-600 italic mb-3 flex-1 text-xs">"{testimonial.quote}"</p>
-              
-              <div className="flex justify-end">
-                <Heart className="h-4 w-4 text-primary fill-primary/20" />
-              </div>
-            </motion.div>
+  {/* Conteneur des témoignages */}
+  <div className="relative h-full w-full max-w-xs mx-auto lg:ml-auto">
+    {/* Témoignages avec animation fade in/out */}
+    {[
+      {
+        id: 1,
+        name: "Claire Fontaine",
+        avatar: "https://img.freepik.com/photos-premium/portrait-belle-femme-brune-gros-plan_484921-15436.jpg?semt=ais_hybrid&w=740&q=80",
+        role: "Client visage",
+        quote: "Après 3 séances, ma peau est éclatante et ferme. Incroyable transformation !",
+        rating: 5
+      },
+      {
+        id: 2,
+        name: "Julien Moreau",
+        avatar: "https://img.freepik.com/photos-premium/portrait-beau-jeune-homme_53876-38137.jpg?semt=ais_hybrid&w=740&q=80",
+        role: "Client cheveux",
+        quote: "Mes cheveux sont plus épais et brillants. Je recommande vivement !",
+        rating: 5
+      },
+      {
+        id: 3,
+        name: "Élise Dupont",
+        avatar: "https://img.freepik.com/photos-premium/concept-portrait-femme-joyeuse-studio_53876-79555.jpg?semt=ais_hybrid&w=740&q=80",
+        role: "Client corps",
+        quote: "Ma silhouette a été redessinée naturellement. Je me sens rajeunie !",
+        rating: 4
+      },
+      {
+        id: 4,
+        name: "Nicolas Bernard",
+        avatar: "https://img.freepik.com/photos-premium/image-verticale-homme-afro-americain-dans-jardin-mode-vie-passer-du-temps-maison-au-jardin_13339-309951.jpg?semt=ais_hybrid&w=740&q=80",
+        role: "Client visage & corps",
+        quote: "À 42 ans, je n’avais jamais osé ces soins. Résultats bluffants !",
+        rating: 5
+      }
+    ].map((testimonial, index) => (
+      <motion.div
+        key={testimonial.id}
+        className="absolute inset-0 bg-white/90 backdrop-blur-md rounded-2xl shadow-2xl py-4 px-4 flex flex-col justify-center"
+        initial={{ opacity: 0, x: 100 }}
+        animate={{ opacity: [0, 1, 1, 0], x: [100, 0, 0, -100] }}
+        transition={{
+          duration: 8,
+          ease: "easeInOut",
+          repeat: Infinity,
+          repeatDelay: 16,
+          times: [0, 0.1, 0.9, 1],
+          delay: index * 8
+        }}
+      >
+        <div className="flex items-center gap-2 mb-2">
+          <img
+            src={testimonial.avatar}
+            alt={testimonial.name}
+            className="w-10 h-10 rounded-full object-cover border-2 border-primary/20"
+          />
+          <div>
+            <h4 className="font-bold text-gray-900">{testimonial.name}</h4>
+            <p className="text-sm text-primary">{testimonial.role}</p>
+          </div>
+        </div>
+
+        <div className="flex mb-1">
+          {[...Array(5)].map((_, i) => (
+            <Star
+              key={i}
+              className={`h-5 w-5 ${i < testimonial.rating ? 'text-yellow-400 fill-yellow-400' : 'text-gray-300'}`}
+            />
           ))}
         </div>
-      </div>
-    </div>
+
+        <p className="text-gray-600 italic mb-1 text-xs">"{testimonial.quote}"</p>
+
+        <div className="flex justify-end">
+          <Heart className="h-4 w-4 text-primary fill-primary/20" />
+        </div>
+      </motion.div>
+    ))}
   </div>
 
   {/* Élément décoratif */}
   <div className="absolute bottom-20 left-1/2 transform -translate-x-1/2 w-64 h-64 rounded-full bg-primary/10 blur-3xl z-0"></div>
+</div>
+
+    </div>
+  </div>
+
+  {/* Élément décoratif */}
+  <div className="absolute bottom-10 sm:bottom-20 left-1/2 -translate-x-1/2 w-48 sm:w-64 h-48 sm:h-64 rounded-full bg-primary/10 blur-3xl z-0"></div>
 </section>
+
+
+
+
       {/* About Section */}
       <section className="py-16 bg-white">
   <div className="container mx-auto px-6">
@@ -384,7 +547,7 @@ const Home = () => {
           </div>
           <div className="rounded-2xl overflow-hidden aspect-square relative">
             <img
-              src="/images/kriolarusse.png"
+              src="https://www.institutacorpsparfait.be/medias/actualites/2022/IMG-plasma-gun-benefique-peau.jpg"
               alt="Notre institut"
               className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
             />
@@ -433,7 +596,7 @@ Nous ne vendons pas des promesses, nous créons des transformations visibles
             { number: "5+", label: "Ans d'expertise" },
             { number: "45+", label: "Clients satisfaits" },
             { number: "98%", label: "Satisfaction" },
-            { number: "3", label: "Centres en France" }
+            { number: "2", label: "Centres en France" }
           ].map((stat, index) => (
             <div key={index} className="p-4 bg-gray-50 rounded-lg border border-gray-100">
               <div className="text-2xl font-bold text-primary">{stat.number}</div>
@@ -753,7 +916,8 @@ Nous ne vendons pas des promesses, nous créons des transformations visibles
       
       {/* Cart Modal */}
       <Cart isOpen={isCartOpen} onClose={() => setIsCartOpen(false)} />
-    </>
+    
+     </>
   );
 };
 

@@ -145,7 +145,7 @@ const Navbar = () => {
                 
                 <div className="mt-6 pt-6 border-t">
                   <Link
-                    to="/contact"
+                    to="/reservation"
                     className="block w-full px-4 py-3 bg-primary text-white text-center rounded-md"
                     onClick={() => setIsOpen(false)}
                   >
