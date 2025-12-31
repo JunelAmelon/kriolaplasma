@@ -1,5 +1,5 @@
 import { useState,FC, SVGProps} from 'react';
-import { Calendar, Clock, Star, Shield, Award, Phone, ChevronRight, Check, ShoppingBag, Zap, Sun, Brain, Scissors, X } from 'lucide-react';
+import { Calendar, Clock, Star, Shield, Award, Phone, ChevronRight, Check, ShoppingBag, Zap, Sun, Brain, Scissors, X, MousePointerClick, Eye } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -33,235 +33,48 @@ interface ReservationItemData {
 const services: Service[] = [
   {
     id: 1,
-    title: "Plasma Combo",
-    description: "Traitement premium combinant plusieurs techniques de plasma froid pour un résultat optimal sur l'ensemble du visage.",
-    results: "Peau visiblement rajeunie, rides atténuées, teint unifié et éclat retrouvé en une seule séance.",
-    price: "Sur devis",
-    duration: "90 min",
+    title: "Plasma froid russe Combo",
+    description: "Traitement haute technologie par plasma froid ciblant le visage ou le corps avec personnalisation avancée.",
+    results: "Peau régénérée, texture améliorée, zones traitées visiblement corrigées.",
+    price: "400€ visage / 600€ corps",
+    duration: "Selon protocole",
     benefits: [
-      "Traitement complet multi-zones",
-      "Résultats immédiats visibles",
-      "Protocole personnalisé"
+      "Traitement multi-zones",
+      "Résultats progressifs et durables",
+      "Personnalisation possible"
     ],
     image: "https://store.epotam.com/img/cms/Protocolos/Plasma-froid/protocole-plasma-froid_1.jpg",
     rating: 5.0,
     icon: Zap,
-    category: "Premium"
+    category: "Technologie"
   },
   {
     id: 2,
-    title: "Nettoyage Complet de la Peau",
-    description: "Purification profonde de la peau éliminant impuretés, points noirs et cellules mortes pour une peau parfaitement nette.",
-    results: "Peau purifiée, pores resserrés, teint lumineux et texture lisse au toucher.",
-    price: "À partir de 180€",
-    duration: "60 min",
+    title: "HydraFlash",
+    description: "Nettoyage doux du visage pour adultes avec double nettoyage, gommage, hydratation et modelage relaxant.",
+    results: "Peau nette, douce, fraîche et hydratée.",
+    price: "50€",
+    duration: "30 min",
     benefits: [
-      "Extraction des impuretés",
-      "Pores visiblement resserrés",
-      "Éclat immédiat"
+      "Nettoyage doux",
+      "Hydratation immédiate",
+      "Moment détente express"
     ],
-    image: "https://www.yonko-spa.fr/data/imgProduit/1600x1600/34548-001.jpg",
-    rating: 4.8,
-    icon: Shield,
-    category: "Nettoyage"
+    image: "https://www.bainsdecluny.fr/wp-content/uploads/2024/09/Design-sans-titre-1.png",
+    rating: 4.7,
+    icon: Sun,
+    category: "Adulte"
   },
   {
     id: 3,
-    title: "Peeling aux Algues",
-    description: "Exfoliation naturelle douce utilisant les propriétés régénérantes des algues marines pour renouveler l'épiderme.",
-    results: "Peau renouvelée, texture affinée, taches atténuées et hydratation optimale.",
-    price: "À partir de 150€",
-    duration: "45 min",
-    benefits: [
-      "Exfoliation 100% naturelle",
-      "Renouvellement cellulaire",
-      "Hydratation marine"
-    ],
-    image: "https://static.wixstatic.com/media/11062b_ee4c6f7007fb49b5ab00657a5be9471a~mv2.jpg/v1/fill/w_640,h_458,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/11062b_ee4c6f7007fb49b5ab00657a5be9471a~mv2.jpg",
-    rating: 4.7,
-    icon: Sun,
-    category: "Peeling"
-  },
-  {
-    id: 4,
-    title: "Head Spa",
-    description: "Techniques japonaises et coréennes de relaxation du cuir chevelu combinant massage, soins et détente profonde.",
-    results: "Cuir chevelu détendu, circulation stimulée, cheveux fortifiés et stress évacué.",
-    price: "À partir de 120€",
-    duration: "50 min",
-    benefits: [
-      "Relaxation profonde garantie",
-      "Stimulation de la pousse",
-      "Techniques ancestrales"
-    ],
-    image: "https://www.rpurmarseille.fr/public/img/big/IMG0422jpeg_679944b2e4c81.jpeg",
-    rating: 4.9,
-    icon: Brain,
-    category: "Bien-être"
-  },
-  {
-    id: 6,
-    title: "Hydraskin",
-    description: "Soin d'hydratation intensive utilisant des actifs de pointe pour restaurer la barrière cutanée.",
-    results: "Peau intensément hydratée, confort retrouvé, rides de déshydratation effacées.",
-    price: "À partir de 130€",
-    duration: "50 min",
-    benefits: [
-      "Hydratation 48h garantie",
-      "Barrière cutanée restaurée",
-      "Confort immédiat"
-    ],
-    image: "https://alfa-laser.com/wp-content/uploads/2020/03/mesotherapie-sans-aiguille-1000x625.jpg",
-    rating: 4.8,
-    icon: Shield,
-    category: "Hydratation"
-  },
-  {
-    id: 7,
-    title: "Hydrayoung Skin",
-    description: "Traitement anti-âge révolutionnaire combinant hydratation et stimulation cellulaire pour une peau plus jeune.",
-    results: "Peau visiblement rajeunie, fermeté retrouvée, rides lissées et éclat de jeunesse.",
-    price: "À partir de 170€",
-    duration: "65 min",
-    benefits: [
-      "Effet anti-âge immédiat",
-      "Stimulation du collagène",
-      "Fermeté restaurée"
-    ],
-    image: "https://thumbs.dreamstime.com/b/face-skincare-beauty-black-woman-using-serum-antiaging-her-skin-studio-orange-background-face-skincare-259251102.jpg",
-    rating: 4.9,
-    icon: Clock,
-    category: "Anti-âge"
-  },
-  {
-    id: 8,
-    title: "Rituel Découverte",
-    description: "Premier soin idéal pour découvrir nos techniques et déterminer le protocole le mieux adapté à votre peau.",
-    results: "Diagnostic complet de votre peau et première amélioration visible de l'éclat.",
-    price: "À partir de 90€",
-    duration: "40 min",
-    benefits: [
-      "Diagnostic personnalisé",
-      "Découverte des techniques",
-      "Prix découverte"
-    ],
-    image: "https://www.lecocondeclea.fr/Files/26668/Img/22/atelier-des-delices-pause-relaxante-extreme-zoom.jpg",
-    rating: 4.5,
-    icon: Sun,
-    category: "Découverte"
-  },
-  {
-    id: 9,
-    title: "Rituel Prestige",
-    description: "Soin haut de gamme combinant les meilleures techniques pour une expérience luxueuse et des résultats exceptionnels.",
-    results: "Transformation complète : peau sublimée, rides effacées, éclat incomparable.",
-    price: "À partir de 250€",
-    duration: "90 min",
-    benefits: [
-      "Expérience luxueuse",
-      "Résultats exceptionnels",
-      "Techniques premium"
-    ],
-    image: "https://www.lecocondeclea.fr/Files/26668/Img/22/atelier-des-delices-pause-relaxante-extreme-zoom.jpg",
-    rating: 5.0,
-    icon: Award,
-    category: "Premium"
-  },
-  {
-    id: 10,
-    title: "Rituel Signature",
-    description: "Soin personnalisé créé spécialement selon vos besoins et objectifs esthétiques spécifiques.",
-    results: "Résultats sur-mesure adaptés à vos attentes et type de peau unique.",
-    price: "À partir de 200€",
-    duration: "75 min",
-    benefits: [
-      "Protocole sur-mesure",
-      "Adaptation complète",
-      "Suivi personnalisé"
-    ],
-    image: "https://www.lecocondeclea.fr/Files/26668/Img/22/atelier-des-delices-pause-relaxante-extreme-zoom.jpg",
-    rating: 4.8,
-    icon: Scissors,
-    category: "Sur-mesure"
-  },
-  {
-    id: 11,
-    title: "Rituel Coréen",
-    description: "Protocole traditionnel coréen modernisé alliant techniques ancestrales et technologies de pointe.",
-    results: "Peau éclatante façon 'glass skin', hydratation optimale et jeunesse retrouvée.",
-    price: "À partir de 180€",
-    duration: "70 min",
-    benefits: [
-      "Technique 'Glass Skin'",
-      "Tradition modernisée",
-      "Éclat exceptionnel"
-    ],
-    image: "https://www.kpops-lifestyle.com/wp-content/uploads/2024/08/1724196326_rituel-de-beaute-coreen-guide-complet-du-soin-de-la-peau-1024x701.jpg",
-    rating: 4.9,
-    icon: Brain,
-    category: "Traditionnel"
-  },
-  {
-    id: 12,
-    title: "Soin Anti-Acné",
-    description: "Traitement spécialisé pour éliminer boutons, points noirs et prévenir les récidives avec des actifs purifiants.",
-    results: "Peau nette, boutons éliminés, pores purifiés et prévention des récidives.",
-    price: "À partir de 160€",
-    duration: "40 min",
-    benefits: [
-      "Élimination des boutons",
-      "Prévention récidives",
-      "Peau assainie"
-    ],
-    image: "https://www.lm-natura.com/wp-content/uploads/2023/09/Acne-severe-cover-660x402.jpg",
-    rating: 4.7,
-    icon: Shield,
-    category: "Problématique"
-  },
-  {
-    id: 13,
-    title: "Lifting du Regard",
-    description: "Traitement spécialisé du contour des yeux pour lifter, raffermir et illuminer le regard instantanément.",
-    results: "Regard ouvert et rajeuni, paupières liftées, rides du contour effacées.",
-    price: "À partir de 200€",
-    duration: "35 min",
-    benefits: [
-      "Effet lifting immédiat",
-      "Regard rajeuni",
-      "Paupières raffermies"
-    ],
-    image: "https://chirurgieesthetiquelavocat.com/images/questions-frequentes/lifting-paupieres-bordeaux.jpg",
-    rating: 4.9,
-    icon: Scissors,
-    category: "Regard"
-  },
-  {
-    id: 14,
-    title: "Soin Visage Complet",
-    description: "Traitement global 3-en-1 combinant nettoyage, soin et protection pour une peau parfaitement entretenue.",
-    results: "Peau nettoyée, nourrie et protégée avec un éclat naturel retrouvé.",
-    price: "À partir de 140€",
-    duration: "55 min",
-    benefits: [
-      "Soin 3-en-1 complet",
-      "Nettoyage + Soin + Protection",
-      "Éclat naturel"
-    ],
-    image: "https://www.bainsdecluny.fr/wp-content/uploads/2024/09/Design-sans-titre-1.png",
-    rating: 4.6,
-    icon: Sun,
-    category: "Complet"
-  },
-  {
-    id: 15,
     title: "Hydrakids",
-    description: "Soin spécialement conçu pour les enfants avec des produits doux et adaptés à leur peau délicate.",
-    results: "Peau d'enfant protégée, hydratée et apaisée en toute sécurité.",
-    price: "À partir de 60€",
+    description: "Nettoyage doux du visage pour enfants dès 6 ans avec produits ultra-doux.",
+    results: "Peau protégée, hydratée et apaisée en toute sécurité.",
+    price: "30€",
     duration: "30 min",
     benefits: [
       "Spécial enfants",
-      "Produits ultra-doux",
+      "Produits adaptés",
       "Sécurité garantie"
     ],
     image: "https://www.novakid.fr/blog/wp-content/uploads/2023/05/342970862_2062060560651766_3594670216634424754_n.jpg",
@@ -270,72 +83,89 @@ const services: Service[] = [
     category: "Enfants"
   },
   {
-    id: 16,
-    title: "Soin Sourire",
-    description: "Traitement spécialisé de la zone péri-buccale pour lisser les rides du sourire et redonner jeunesse aux lèvres.",
-    results: "Sourire rajeuni, rides du sourire atténuées, lèvres repulpées naturellement.",
-    price: "À partir de 180€",
+    id: 4,
+    title: "Hydrapure Skin",
+    description: "Soin inspiré de l'hydrafacial pour nettoyer, exfolier, hydrater et restaurer la barrière cutanée.",
+    results: "Peau intensément hydratée, éclat retrouvée, grain de peau affiné.",
+    price: "100€",
+    duration: "50 min",
+    benefits: [
+      "Hydratation intense",
+      "Barrière cutanée restaurée",
+      "Résultats immédiats"
+    ],
+    image: "https://alfa-laser.com/wp-content/uploads/2020/03/mesotherapie-sans-aiguille-1000x625.jpg",
+    rating: 4.9,
+    icon: Shield,
+    category: "Hydratation"
+  },
+  {
+    id: 5,
+    title: "HydraYoung Skin",
+    description: "Soin hydratant anti-âge combinant stimulation cellulaire et régénération cutanée.",
+    results: "Peau rajeunie, rides lissées, fermeté retrouvée.",
+    price: "À partir de 130€",
+    duration: "80 min",
+    benefits: [
+      "Effet anti-âge",
+      "Stimulation du collagène",
+      "Éclat jeunesse"
+    ],
+    image: "https://thumbs.dreamstime.com/b/face-skincare-beauty-black-woman-using-serum-antiaging-her-skin-studio-orange-background-face-skincare-259251102.jpg",
+    rating: 5.0,
+    icon: Clock,
+    category: "Anti-âge"
+  },
+  {
+    id: 6,
+    title: "SOS Acné",
+    description: "Traitement ciblé des problématiques acnéiques, visage ou corps, selon le degré d'inflammation.",
+    results: "Inflammations réduites, peau assainie, amélioration visible.",
+    price: "À partir de 150€",
+    duration: "Selon zone",
+    benefits: [
+      "Traitement ciblé",
+      "Réduction des inflammations",
+      "Résultats progressifs"
+    ],
+    image: "https://www.lm-natura.com/wp-content/uploads/2023/09/Acne-severe-cover-660x402.jpg",
+    rating: 4.9,
+    icon: Shield,
+    category: "Problématique"
+  },
+  {
+    id: 7,
+    title: "Suis-moi du Regard",
+    description: "Traitement du contour des yeux, paupières ou cernes pour un regard reposé et lumineux.",
+    results: "Regard défatigué, zones lissées et revitalisées.",
+    price: "300€",
     duration: "40 min",
     benefits: [
-      "Rides du sourire effacées",
-      "Lèvres repulpées",
-      "Sourire rajeuni"
+      "Contour yeux sublimé",
+      "Effet visible",
+      "Traitement ciblé"
     ],
-    image: "https://media.istockphoto.com/id/1289221186/fr/photo/femme-naturel-de-beaut%C3%A9-riant-avec-la-joie.jpg?s=612x612&w=0&k=20&c=dMY7HywEM19TkBkY5FLfg80U2xUti7KCyHy3jQX7jqA=",
-    rating: 4.7,
-    icon: Scissors,
-    category: "Spécialisé"
+    image: "https://chirurgieesthetiquelavocat.com/images/questions-frequentes/lifting-paupieres-bordeaux.jpg",
+    rating: 5.0,
+    icon: Eye,
+    category: "Regard"
   },
   {
-    id: 17,
-    title: "Traitement Nez",
-    description: "Correction non-chirurgicale du nez pour affiner, redresser ou harmoniser sans intervention invasive.",
-    results: "Nez harmonisé, profil amélioré, résultat naturel sans chirurgie.",
-    price: "À partir de 190€",
-    duration: "30 min",
+    id: 8,
+    title: "Beau Sourire",
+    description: "Traitement ciblé des rides du sourire et zones péri-buccales.",
+    results: "Sourire adouci, traits détendus.",
+    price: "200€ / zone",
+    duration: "40 min",
     benefits: [
-      "Correction sans chirurgie",
-      "Résultat naturel",
-      "Profil harmonisé"
+      "Rides atténuées",
+      "Zone ciblée",
+      "Résultat naturel"
     ],
-    image: "https://img.freepik.com/premium-photo/woman-beauty-portrait_864595-361.jpg",
+    image: "https://png.pngtree.com/thumb_back/fh260/background/20230612/pngtree-woman-who-laughs-is-smiling-image_2930565.jpg",
     rating: 4.8,
-    icon: Brain,
-    category: "Correction"
-  },
-  {
-    id: 18,
-    title: "Soin Post-Grossesse",
-    description: "Traitement spécialisé pour retrouver la fermeté du ventre et atténuer les vergetures après la grossesse.",
-    results: "Ventre raffermie, vergetures atténuées, peau tonifiée et confiance retrouvée.",
-    price: "À partir de 200€",
-    duration: "60 min",
-    benefits: [
-      "Ventre raffermie",
-      "Vergetures atténuées",
-      "Confiance retrouvée"
-    ],
-    image: "https://static.wixstatic.com/media/92ff3c_e73e59a53a2f4e42aa28513f63624e33~mv2.jpg/v1/fill/w_480,h_320,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/92ff3c_e73e59a53a2f4e42aa28513f63624e33~mv2.jpg",
-    rating: 4.9,
-    icon: Award,
-    category: "Post-grossesse"
-  },
-  {
-    id: 19,
-    title: "Traitement Cicatrices",
-    description: "Réparation et atténuation des cicatrices grâce au plasma froid pour retrouver une peau lisse et uniforme.",
-    results: "Cicatrices visiblement atténuées, texture de peau améliorée, uniformité retrouvée.",
-    price: "À partir de 180€",
-    duration: "45 min",
-    benefits: [
-      "Cicatrices atténuées",
-      "Texture améliorée",
-      "Peau uniforme"
-    ],
-    image: "https://www.medespoir.ch/blog/wp-content/uploads/2022/10/cicatrices.png",
-    rating: 4.6,
-    icon: Zap,
-    category: "Réparation"
+    icon: Scissors,
+    category: "Ciblé"
   }
 ];
 
@@ -604,21 +434,32 @@ const Reservation = () => {
                 {services.map((service) => (
                   <div
                     key={service.id}
-                    onClick={() => setSelectedService(service)}
-                    className={`group overflow-hidden rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer ${
+                    className={`group overflow-hidden rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer relative ${
                       selectedService?.id === service.id
                         ? 'ring-4 ring-primary ring-opacity-50'
                         : 'hover:scale-[1.02]'
                     }`}
                   >
                     {/* Image avec overlay et badge de prix */}
-                    <div className="relative h-56 overflow-hidden">
+                    <div className="relative h-56 overflow-hidden" onClick={() => setSelectedService(service)}>
                       <img
                         src={service.image}
                         alt={service.title}
                         className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-70"></div>
+                      
+                      {/* Indicateur cliquable au survol */}
+                      <div className="absolute inset-0 bg-primary/0 group-hover:bg-primary/20 transition-all duration-300 flex items-center justify-center">
+                        <div className="opacity-0 group-hover:opacity-100 transition-all duration-300 transform scale-75 group-hover:scale-100 bg-white rounded-full p-3 shadow-2xl">
+                          <MousePointerClick size={28} className="text-primary" />
+                        </div>
+                      </div>
+                      <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-all duration-300 mt-12">
+                        <span className="bg-white text-primary px-4 py-2 rounded-full font-semibold text-sm shadow-lg whitespace-nowrap">
+                          Sélectionner
+                        </span>
+                      </div>
                       
                       {/* Badge de prix */}
                       <div className="absolute top-4 right-4 bg-white/90 backdrop-blur-sm text-primary font-bold px-4 py-2 rounded-full shadow-md">

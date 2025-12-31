@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { useState } from 'react';
-import { ChevronRight, Star, ArrowRight, Award, Scissors, Eye, Clock, Heart, Shield, ShoppingBag, Sparkles, Zap, Sun, Check, Smartphone} from 'lucide-react';
+import { ChevronRight, Star, ArrowRight, Award, Scissors, Eye, Clock, Heart, Shield, ShoppingBag, Sparkles, Zap, Sun, Check, Smartphone, MousePointerClick, X, Monitor, Tablet} from 'lucide-react';
 import { Link } from 'react-router-dom';
 import ProductCard from '../components/ProductCard';
 import Cart from '../components/Cart';
@@ -300,6 +300,7 @@ const products = [
 
 const Home = () => {
   const [isCartOpen, setIsCartOpen] = useState(false);
+  const [showComingSoonModal, setShowComingSoonModal] = useState(false);
   const { getTotalItems } = useCartStore();
   
   return (
@@ -702,45 +703,60 @@ Nous ne vendons pas des promesses, nous créons des transformations visibles
           const Icon = service.icon;
           return (
             <SwiperSlide key={index}>
-              <div className="bg-white rounded-2xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2">
-                <div className="relative h-80 sm:h-96">
-                  <img
-                    src={service.image}
-                    alt={service.title}
-                    className="w-full h-full object-cover"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-                  <div className="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full flex items-center gap-1">
-                    <Star size={14} className="text-primary fill-primary" />
-                    <span className="text-sm font-medium">{service.rating}</span>
-                  </div>
-                  <div className="absolute bottom-4 left-4 right-4">
-                    <div className="flex items-center gap-2 text-white mb-2">
-                      {Icon && <Icon size={20} className="text-primary" />}
-                      <h3 className="text-xl font-semibold">{service.title}</h3>
+              <Link to="/services" className="block group">
+                <div className="bg-white rounded-2xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2">
+                  <div className="relative h-80 sm:h-96">
+                    <img
+                      src={service.image}
+                      alt={service.title}
+                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+                    
+                    {/* Indicateur cliquable au survol */}
+                    <div className="absolute inset-0 bg-primary/0 group-hover:bg-primary/20 transition-all duration-300 flex items-center justify-center">
+                      <div className="opacity-0 group-hover:opacity-100 transition-all duration-300 transform scale-75 group-hover:scale-100 bg-white rounded-full p-4 shadow-2xl">
+                        <MousePointerClick size={32} className="text-primary" />
+                      </div>
                     </div>
-                    <p className="text-white/80 text-sm">{service.description}</p>
+                    <div className="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full flex items-center gap-1">
+                      <Star size={14} className="text-primary fill-primary" />
+                      <span className="text-sm font-medium">{service.rating}</span>
+                    </div>
+                    <div className="absolute bottom-4 left-4 right-4">
+                      <div className="flex items-center gap-2 text-white mb-2">
+                        {Icon && <Icon size={20} className="text-primary" />}
+                        <h3 className="text-xl font-semibold">{service.title}</h3>
+                      </div>
+                      <p className="text-white/80 text-sm">{service.description}</p>
+                    </div>
+                  </div>
+                  <div className="p-6">
+                    <div className="flex justify-between items-center mb-4">
+                      <span className="text-primary font-semibold">{service.price}</span>
+                      <span className="text-gray-600 text-sm">{service.duration}</span>
+                    </div>
+                    <ul className="space-y-2">
+                      {service.benefits.map((benefit, idx) => (
+                        <li key={idx} className="flex items-center gap-2 text-gray-600">
+                          <Sun size={16} className="text-primary" />
+                          <span className="text-sm">{benefit}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    <button 
+                      onClick={(e) => {
+                        e.preventDefault();
+                        window.location.href = '/reservation';
+                      }}
+                      className="w-full mt-6 bg-gradient-to-r from-primary to-primary-dark hover:from-primary-dark hover:to-primary text-white py-3 rounded-xl font-semibold transition-all duration-300 transform hover:scale-105 flex items-center justify-center gap-2 group"
+                    >
+                      Réserver
+                      <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
+                    </button>
                   </div>
                 </div>
-                <div className="p-6">
-                  <div className="flex justify-between items-center mb-4">
-                    <span className="text-primary font-semibold">{service.price}</span>
-                    <span className="text-gray-600 text-sm">{service.duration}</span>
-                  </div>
-                  <ul className="space-y-2">
-                    {service.benefits.map((benefit, idx) => (
-                      <li key={idx} className="flex items-center gap-2 text-gray-600">
-                        <Sun size={16} className="text-primary" />
-                        <span className="text-sm">{benefit}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  <Link to="/reservation" className="w-full mt-6 bg-gradient-to-r from-primary to-primary-dark hover:from-primary-dark hover:to-primary text-white py-3 rounded-xl font-semibold transition-all duration-300 transform hover:scale-105 flex items-center justify-center gap-2 group">
-                    Réserver
-                    <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
-                  </Link>
-                </div>
-              </div>
+              </Link>
             </SwiperSlide>
           );
         })}
@@ -789,13 +805,11 @@ Nous ne vendons pas des promesses, nous créons des transformations visibles
 
         {/* Boutons stores */}
         <div className="flex flex-wrap gap-4">
-          <a
-            href="#"
-            target="_blank"
-            rel="noopener noreferrer"
+          <button
+            onClick={() => setShowComingSoonModal(true)}
             className="flex-1 min-w-[160px]"
           >
-            <div className="bg-gray-50 hover:bg-gray-100 border border-gray-200 rounded-xl p-3 transition-all duration-300 flex items-center gap-3">
+            <div className="bg-gray-50 hover:bg-gray-100 border border-gray-200 rounded-xl p-3 transition-all duration-300 flex items-center gap-3 cursor-pointer">
               <div className="p-1 rounded-md bg-gray-100 group-hover:bg-gray-200 transition-colors">
   <img 
     src="https://cdn-icons-png.flaticon.com/512/732/732208.png" 
@@ -808,14 +822,12 @@ Nous ne vendons pas des promesses, nous créons des transformations visibles
                 <div className="font-semibold text-gray-900">Google Play</div>
               </div>
             </div>
-          </a>
-          <a
-            href="#"
-            target="_blank"
-            rel="noopener noreferrer"
+          </button>
+          <button
+            onClick={() => setShowComingSoonModal(true)}
             className="flex-1 min-w-[160px]"
           >
-            <div className="bg-gray-50 hover:bg-gray-100 border border-gray-200 rounded-xl p-3 transition-all duration-300 flex items-center gap-3">
+            <div className="bg-gray-50 hover:bg-gray-100 border border-gray-200 rounded-xl p-3 transition-all duration-300 flex items-center gap-3 cursor-pointer">
               <div className="p-1 rounded-md bg-gray-100 group-hover:bg-gray-200 transition-colors">
   <img 
     src="https://cdn-icons-png.flaticon.com/512/179/179309.png" 
@@ -828,7 +840,7 @@ Nous ne vendons pas des promesses, nous créons des transformations visibles
                 <div className="font-semibold text-gray-900">App Store</div>
               </div>
             </div>
-          </a>
+          </button>
         </div>
       </div>
 
@@ -916,6 +928,92 @@ Nous ne vendons pas des promesses, nous créons des transformations visibles
       
       {/* Cart Modal */}
       <Cart isOpen={isCartOpen} onClose={() => setIsCartOpen(false)} />
+      
+      {/* Modal Bientôt disponible - Design sobre et moderne */}
+      {showComingSoonModal && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+          onClick={() => setShowComingSoonModal(false)}
+        >
+          <motion.div
+            initial={{ scale: 0.95, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            exit={{ scale: 0.95, opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="bg-white rounded-2xl shadow-2xl max-w-lg w-full p-8 relative"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Bouton fermer */}
+            <button
+              onClick={() => setShowComingSoonModal(false)}
+              className="absolute top-4 right-4 text-gray-400 hover:text-gray-600 transition-colors"
+            >
+              <X size={24} />
+            </button>
+            
+            {/* Titre */}
+            <h3 className="text-2xl font-bold text-gray-900 mb-4">
+              Applications mobiles
+              <span className="block text-primary mt-1">Bientôt disponibles</span>
+            </h3>
+            
+            {/* Message */}
+            <p className="text-gray-600 mb-6 leading-relaxed">
+              Nos applications mobiles iOS et Android sont actuellement en développement.
+            </p>
+            
+            {/* Info version web */}
+            <div className="bg-primary/5 border border-primary/20 rounded-xl p-4 mb-6">
+              <div className="flex items-start gap-3">
+                <div className="p-2 bg-primary/10 rounded-lg mt-0.5">
+                  <Monitor size={20} className="text-primary" />
+                </div>
+                <div className="flex-1">
+                  <h4 className="font-semibold text-gray-900 mb-2">La version web est déjà disponible !</h4>
+                  <p className="text-sm text-gray-600 mb-3">
+                    Accédez dès maintenant à votre espace personnel depuis :
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    <div className="flex items-center gap-1.5 text-xs bg-white px-3 py-1.5 rounded-full border border-gray-200">
+                      <Monitor size={14} className="text-primary" />
+                      <span className="text-gray-700">Ordinateur</span>
+                    </div>
+                    <div className="flex items-center gap-1.5 text-xs bg-white px-3 py-1.5 rounded-full border border-gray-200">
+                      <Tablet size={14} className="text-primary" />
+                      <span className="text-gray-700">Tablette</span>
+                    </div>
+                    <div className="flex items-center gap-1.5 text-xs bg-white px-3 py-1.5 rounded-full border border-gray-200">
+                      <Smartphone size={14} className="text-primary" />
+                      <span className="text-gray-700">Téléphone</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            {/* Boutons */}
+            <div className="flex gap-3">
+              <a
+                href="https://app.kriolaplasma.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex-1 bg-primary hover:bg-primary-dark text-white py-3 px-4 rounded-lg font-medium transition-colors duration-300 text-center"
+              >
+                Accéder à la version web
+              </a>
+              <button
+                onClick={() => setShowComingSoonModal(false)}
+                className="px-6 py-3 border border-gray-300 text-gray-700 rounded-lg font-medium hover:bg-gray-50 transition-colors"
+              >
+                Fermer
+              </button>
+            </div>
+          </motion.div>
+        </motion.div>
+      )}
     
      </>
   );

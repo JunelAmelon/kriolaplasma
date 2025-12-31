@@ -1,7 +1,10 @@
 import { motion } from 'framer-motion';
-import {Star, Shield, Zap, Calendar, Bell } from 'lucide-react';
+import {Star, Shield, Zap, Calendar, Bell, Smartphone, Monitor, Tablet, X } from 'lucide-react';
+import { useState } from 'react';
 
 const WebApp = () => {
+  const [showComingSoonModal, setShowComingSoonModal] = useState(false);
+  
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-50 via-white to-primary/5">
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
@@ -161,10 +164,8 @@ const WebApp = () => {
           </div>
 
           <div className="flex flex-col sm:flex-row justify-center gap-4 mb-8 md:mb-12 w-full max-w-md mx-auto">
-            <a
-              href="#"
-              target="_blank"
-              rel="noopener noreferrer"
+            <button
+              onClick={() => setShowComingSoonModal(true)}
               className="group flex-1 min-w-[160px]"
             >
               <div className="bg-white p-3 rounded-lg shadow-sm hover:shadow-md transition-all duration-300 flex items-center gap-3 border border-gray-200 hover:border-gray-300">
@@ -182,12 +183,10 @@ const WebApp = () => {
                   <div className="font-semibold text-gray-900 text-sm">App Store</div>
                 </div>
               </div>
-            </a>
+            </button>
 
-            <a
-              href="#"
-              target="_blank"
-              rel="noopener noreferrer"
+            <button
+              onClick={() => setShowComingSoonModal(true)}
               className="group flex-1 min-w-[160px]"
             >
               <div className="bg-white p-3 rounded-lg shadow-sm hover:shadow-md transition-all duration-300 flex items-center gap-3 border border-gray-200 hover:border-gray-300">
@@ -205,7 +204,7 @@ const WebApp = () => {
                   <div className="font-semibold text-gray-900 text-sm">Google Play</div>
                 </div>
               </div>
-            </a>
+            </button>
           </div>
 
           <a
@@ -223,6 +222,92 @@ const WebApp = () => {
           </a>
         </motion.div>
       </main>
+      
+      {/* Modal Bientôt disponible - Design sobre et moderne */}
+      {showComingSoonModal && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+          onClick={() => setShowComingSoonModal(false)}
+        >
+          <motion.div
+            initial={{ scale: 0.95, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            exit={{ scale: 0.95, opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="bg-white rounded-2xl shadow-2xl max-w-lg w-full p-8 relative"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Bouton fermer */}
+            <button
+              onClick={() => setShowComingSoonModal(false)}
+              className="absolute top-4 right-4 text-gray-400 hover:text-gray-600 transition-colors"
+            >
+              <X size={24} />
+            </button>
+            
+            {/* Titre */}
+            <h3 className="text-2xl font-bold text-gray-900 mb-4">
+              Applications mobiles
+              <span className="block text-primary mt-1">Bientôt disponibles</span>
+            </h3>
+            
+            {/* Message */}
+            <p className="text-gray-600 mb-6 leading-relaxed">
+              Nos applications mobiles iOS et Android sont actuellement en développement.
+            </p>
+            
+            {/* Info version web */}
+            <div className="bg-primary/5 border border-primary/20 rounded-xl p-4 mb-6">
+              <div className="flex items-start gap-3">
+                <div className="p-2 bg-primary/10 rounded-lg mt-0.5">
+                  <Monitor className="w-5 h-5 text-primary" />
+                </div>
+                <div className="flex-1">
+                  <h4 className="font-semibold text-gray-900 mb-2">La version web est déjà disponible !</h4>
+                  <p className="text-sm text-gray-600 mb-3">
+                    Accédez dès maintenant à votre espace personnel depuis :
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    <div className="flex items-center gap-1.5 text-xs bg-white px-3 py-1.5 rounded-full border border-gray-200">
+                      <Monitor size={14} className="text-primary" />
+                      <span className="text-gray-700">Ordinateur</span>
+                    </div>
+                    <div className="flex items-center gap-1.5 text-xs bg-white px-3 py-1.5 rounded-full border border-gray-200">
+                      <Tablet size={14} className="text-primary" />
+                      <span className="text-gray-700">Tablette</span>
+                    </div>
+                    <div className="flex items-center gap-1.5 text-xs bg-white px-3 py-1.5 rounded-full border border-gray-200">
+                      <Smartphone size={14} className="text-primary" />
+                      <span className="text-gray-700">Téléphone</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            {/* Boutons */}
+            <div className="flex gap-3">
+              <a
+                href="https://app.kriolaplasma.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex-1 bg-primary hover:bg-primary-dark text-white py-3 px-4 rounded-lg font-medium transition-colors duration-300 text-center"
+              >
+                Accéder à la version web
+              </a>
+              <button
+                onClick={() => setShowComingSoonModal(false)}
+                className="px-6 py-3 border border-gray-300 text-gray-700 rounded-lg font-medium hover:bg-gray-50 transition-colors"
+              >
+                Fermer
+              </button>
+            </div>
+          </motion.div>
+        </motion.div>
+      )}
     </div>
   );
 };

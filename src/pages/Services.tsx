@@ -16,13 +16,15 @@ import {
   Search,
   ChevronLeft,
   ChevronRight,
-  X
+  X,
+  MousePointerClick
 } from 'lucide-react';
 import 'swiper/css';
 import 'swiper/css/effect-coverflow';
 
 interface Service {
   id: number;
+  slug: string;
   title: string;
   description: string;
   results: string;
@@ -38,6 +40,7 @@ interface Service {
 const allServices: Service[] = [
   {
     id: 1,
+    slug: "plasma-froid-russe-combo",
     title: "Plasma froid russe Combo",
     description: "Traitement haute technologie par plasma froid ciblant le visage ou le corps avec personnalisation avancée.",
     results: "Peau régénérée, texture améliorée, zones traitées visiblement corrigées.",
@@ -55,6 +58,7 @@ const allServices: Service[] = [
   },
   {
     id: 2,
+    slug: "hydraflash",
     title: "HydraFlash",
     description: "Nettoyage doux du visage pour adultes avec double nettoyage, gommage, hydratation et modelage relaxant.",
     results: "Peau nette, douce, fraîche et hydratée.",
@@ -72,6 +76,7 @@ const allServices: Service[] = [
   },
   {
     id: 3,
+    slug: "hydrakids",
     title: "Hydrakids",
     description: "Nettoyage doux du visage pour enfants dès 6 ans avec produits ultra-doux.",
     results: "Peau protégée, hydratée et apaisée en toute sécurité.",
@@ -89,6 +94,7 @@ const allServices: Service[] = [
   },
   {
     id: 4,
+    slug: "hydrapure-skin",
     title: "Hydrapure Skin",
     description: "Soin inspiré de l’hydrafacial pour nettoyer, exfolier, hydrater et restaurer la barrière cutanée.",
     results: "Peau intensément hydratée, éclat retrouvée, grain de peau affiné.",
@@ -106,6 +112,7 @@ const allServices: Service[] = [
   },
   {
     id: 5,
+    slug: "hydrayoung-skin",
     title: "HydraYoung Skin",
     description: "Soin hydratant anti-âge combinant stimulation cellulaire et régénération cutanée.",
     results: "Peau rajeunie, rides lissées, fermeté retrouvée.",
@@ -123,6 +130,7 @@ const allServices: Service[] = [
   },
   {
     id: 6,
+    slug: "sos-acne",
     title: "SOS Acné",
     description: "Traitement ciblé des problématiques acnéiques, visage ou corps, selon le degré d’inflammation.",
     results: "Inflammations réduites, peau assainie, amélioration visible.",
@@ -140,6 +148,7 @@ const allServices: Service[] = [
   },
   {
     id: 7,
+    slug: "suis-moi-du-regard",
     title: "Suis-moi du Regard",
     description: "Traitement du contour des yeux, paupières ou cernes pour un regard reposé et lumineux.",
     results: "Regard défatigué, zones lissées et revitalisées.",
@@ -157,6 +166,7 @@ const allServices: Service[] = [
   },
   {
     id: 8,
+    slug: "beau-sourire",
     title: "Beau Sourire",
     description: "Traitement ciblé des rides du sourire et zones péri-buccales.",
     results: "Sourire adouci, traits détendus.",
@@ -333,50 +343,67 @@ const Services = () => {
           >
             {featuredServices.map((service, index) => (
               <SwiperSlide key={index}>
-                <div className="bg-white rounded-2xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2">
-                  <div className="relative h-64">
-                    <img
-                      src={service.image}
-                      alt={service.title}
-                      className="w-full h-full object-cover"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-                    <div className="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full flex items-center gap-1">
-                      <Star size={14} className="text-primary fill-primary" />
-                      <span className="text-sm font-medium">{service.rating}</span>
-                    </div>
-                    <div className="absolute bottom-4 left-4 right-4">
-                      <div className="flex items-center gap-2 text-white mb-2">
-                      <service.icon className="text-primary w-5 h-5" />
-                        <h3 className="text-xl font-semibold">{service.title}</h3>
+                <Link to={`/services/${service.slug}`} className="block group relative">
+                  <div className="bg-white rounded-2xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2">
+                    <div className="relative h-64">
+                      <img
+                        src={service.image}
+                        alt={service.title}
+                        className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+                      
+                      <div className="absolute inset-0 bg-primary/0 group-hover:bg-primary/20 transition-all duration-300 flex items-center justify-center">
+                        <div className="opacity-0 group-hover:opacity-100 transition-all duration-300 transform scale-75 group-hover:scale-100 bg-white rounded-full p-4 shadow-2xl">
+                          <MousePointerClick size={32} className="text-primary" />
+                        </div>
                       </div>
-                      <p className="text-white/80 text-sm">{service.description}</p>
+                      <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-all duration-300 mt-16">
+                        <MousePointerClick size={32} className="text-primary" />
+                      </div>
+                      <div className="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full flex items-center gap-1">
+                        <Star size={14} className="text-primary fill-primary" />
+                        <span className="text-sm font-medium">{service.rating}</span>
+                      </div>
+                      <div className="absolute bottom-4 left-4 right-4">
+                        <div className="flex items-center gap-2 text-white mb-2">
+                          <service.icon className="text-primary w-5 h-5" />
+                          <h3 className="text-xl font-semibold">{service.title}</h3>
+                        </div>
+                        <p className="text-white/80 text-sm">{service.description}</p>
+                      </div>
+                    </div>
+                    <div className="p-6">
+                      <div className="flex justify-between items-center mb-4">
+                        <span className="text-primary font-semibold">{service.price}</span>
+                        <span className="text-gray-600 text-sm">{service.duration}</span>
+                      </div>
+                      <div className="mb-4">
+                        <p className="text-sm text-gray-600 mb-3">
+                          <strong>Résultats :</strong> {service.results}
+                        </p>
+                      </div>
+                      <ul className="space-y-2 mb-4">
+                        {service.benefits.map((benefit, idx) => (
+                          <li key={idx} className="flex items-center gap-2 text-gray-600">
+                            <Sun size={16} className="text-primary" />
+                            <span className="text-sm">{benefit}</span>
+                          </li>
+                        ))}
+                      </ul>
+                      <button 
+                        onClick={(e) => {
+                          e.preventDefault();
+                          window.location.href = '/reservation';
+                        }}
+                        className="w-full mt-6 bg-gradient-to-r from-primary to-primary-dark hover:from-primary-dark hover:to-primary text-white py-3 rounded-xl font-semibold transition-all duration-300 transform hover:scale-105 flex items-center justify-center gap-2 group"
+                      >
+                        Réserver
+                        <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
+                      </button>
                     </div>
                   </div>
-                  <div className="p-6">
-                    <div className="flex justify-between items-center mb-4">
-                      <span className="text-primary font-semibold">{service.price}</span>
-                      <span className="text-gray-600 text-sm">{service.duration}</span>
-                    </div>
-                    <div className="mb-4">
-                      <p className="text-sm text-gray-600 mb-3">
-                        <strong>Résultats :</strong> {service.results}
-                      </p>
-                    </div>
-                    <ul className="space-y-2 mb-4">
-                      {service.benefits.map((benefit, idx) => (
-                        <li key={idx} className="flex items-center gap-2 text-gray-600">
-                          <Sun size={16} className="text-primary" />
-                          <span className="text-sm">{benefit}</span>
-                        </li>
-                      ))}
-                    </ul>
-                    <Link to="/reservation" className="w-full mt-6 bg-gradient-to-r from-primary to-primary-dark hover:from-primary-dark hover:to-primary text-white py-3 rounded-xl font-semibold transition-all duration-300 transform hover:scale-105 flex items-center justify-center gap-2 group">
-                      Réserver
-                      <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
-                    </Link>
-                  </div>
-                </div>
+                </Link>
               </SwiperSlide>
             ))}
           </Swiper>
@@ -407,7 +434,6 @@ const Services = () => {
               />
               {searchTerm && (
                 <button
-                 aria-label='boutton'
                   onClick={clearSearch}
                   className="absolute inset-y-0 right-0 pr-3 flex items-center"
                 >
@@ -432,17 +458,27 @@ const Services = () => {
           {/* Grid des services avec pagination */}
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 min-h-[600px]">
             {getCurrentPageServices().map((service) => (
-              <div 
-                key={service.id} 
-                className="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1"
+              <Link 
+                key={service.id}
+                to={`/services/${service.slug}`}
+                className="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 block group relative"
               >
                 <div className="h-56 overflow-hidden relative">
                   <img 
                     src={service.image} 
                     alt={service.title} 
-                    className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                  
+                  <div className="absolute inset-0 bg-primary/0 group-hover:bg-primary/20 transition-all duration-300 flex items-center justify-center">
+                    <div className="opacity-0 group-hover:opacity-100 transition-all duration-300 transform scale-75 group-hover:scale-100 bg-white rounded-full p-3 shadow-2xl">
+                      <MousePointerClick size={28} className="text-primary" />
+                    </div>
+                  </div>
+                  <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-all duration-300 mt-12">
+                    <MousePointerClick size={28} className="text-primary" />
+                  </div>
                   <div className="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full flex items-center gap-1">
                     <Star size={14} className="text-primary fill-primary" />
                     <span className="text-sm font-medium">{service.rating}</span>
@@ -485,15 +521,18 @@ const Services = () => {
                     </ul>
                   </div>
                   
-                  <Link 
-                    to="/reservation" 
+                  <button 
+                    onClick={(e) => {
+                      e.preventDefault();
+                      window.location.href = '/reservation';
+                    }}
                     className="w-full bg-gradient-to-r from-primary to-primary-dark hover:from-primary-dark hover:to-primary text-white py-3 rounded-xl font-semibold transition-all duration-300 transform hover:scale-105 flex items-center justify-center gap-2 group"
                   >
                     Réserver ce soin
                     <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
-                  </Link>
+                  </button>
                 </div>
-              </div>
+              </Link>
             ))}
           </div>
 

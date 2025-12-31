@@ -245,7 +245,7 @@ const packs: Pack[] = [
     savings: 400,
     duration: "3 jours",
     level: "Intermédiaire",
-    image: "https://dermoskinclinic.fr/wp-content/uploads/2024/11/PHOTO-2025-03-15-00-13-51.jpg",
+    image: "https://img.freepik.com/photos-gratuite/fille-africaine-femme-canape-dame-estheticienne_1157-48226.jpg?t=st=1767175799~exp=1767179399~hmac=c0a9ee706b78b5c68fba6304b5e8d2a924ce2e11bfe179b0dcd3d5ff9fc3d8c9",
     badge: "EXPERT",
     badgeColor: "bg-purple-500",
     hasOnlineOption: false,

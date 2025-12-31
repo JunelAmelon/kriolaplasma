@@ -347,7 +347,7 @@ const Contact = () => {
             {/* Featured Image */}
             <div className="relative rounded-2xl overflow-hidden shadow-xl h-[400px]">
               <img
-                src="https://img.freepik.com/free-photo/woman-with-curly-hair-applies-clay-nourishing-face-mask-with-cosmetic-brush-smiles-gently-poses-topless-white_273609-52534.jpg?uid=R143971211&ga=GA1.1.1911634789.1729294558&w=740"
+                src="https://img.freepik.com/photos-gratuite/femme-afro-americaine-surprise-satisfaite-parle-joyeusement-son-smartphone-reaction-heureuse-nouvelles-impressionnantes-discute-rumeurs-inattendues-profite-belle-conversation_273609-39202.jpg?t=st=1767175972~exp=1767179572~hmac=c544ac419142c414c48a2f8241142f8cf1c09d42a90fc5b76dcc1b64287ab834"
                 alt="Contact Kriola Plasma"
                 className="w-full h-full object-cover"
               />
